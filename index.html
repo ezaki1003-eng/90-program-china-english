@@ -141,6 +141,7 @@ html.bigger .wrap{zoom:1.4}
 .cheer::before{content:"🌸 "}
 .coach{background:var(--warm);color:var(--warm-ink);border-radius:14px;padding:20px 18px;border:2px solid var(--warm-ink);display:flex;flex-direction:column;gap:10px}
 .coach h2{font-family:var(--display);font-size:22px;margin:0}
+.jp-phrase{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 /* 2026-12-04 ちなコーチのマレーシアの日常 */
 #q-malaysia{border-color:#8fd8b5}
 #q-malaysia[open]{border-color:#2e9e6e;background:linear-gradient(170deg,#effbf4 0%,#fffbea 55%,#fff1ea 100%)}
@@ -547,11 +548,11 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <p class="themes-h b5-h" id="best5-h" data-t="1316">🏅 よく聞かれる質問 ベスト5</p>
     <p class="note b5-lead" data-t="1317">質問部屋に、とくに多く届いた質問です。押すと、答えが開きます。</p>
     <div class="b5-btns">
-      <button type="button" data-go="q-shunkan"><span class="b5-ic" aria-hidden="true">📘</span><span data-t="1318">瞬間英作文は、アプリ？本？</span></button>
       <button type="button" data-go="q-t30"><span class="b5-ic" aria-hidden="true">🪜</span><span data-t="1319">文法ドリルは、完ぺきにしてから次へ？</span></button>
-      <button type="button" data-go="q-tacho-script"><span class="b5-ic" aria-hidden="true">🔊</span><span data-t="1320">英文を見ると、音声が止まる</span></button>
+      <button type="button" data-go="q-shunkan"><span class="b5-ic" aria-hidden="true">📘</span><span data-t="1318">瞬間英作文は、アプリ？本？</span></button>
       <button type="button" data-go="q-typelist"><span class="b5-ic" aria-hidden="true">🗺️</span><span data-t="1321">何から、どの順番で？（一覧表）</span></button>
       <button type="button" data-go="q-90audio"><span class="b5-ic" aria-hidden="true">🎧</span><span data-t="1322">毎朝の音声が届かない</span></button>
+      <button type="button" data-go="q-tacho-script"><span class="b5-ic" aria-hidden="true">🔊</span><span data-t="1320">英文を見ると、音声が止まる</span></button>
     </div>
   </div>
   <div class="pickq" id="pickq" role="group" aria-labelledby="pickq-h">
@@ -5017,6 +5018,51 @@ var DIAL=null;
 
 
 <script>
+// スマホで言葉の途中で行が切れないように（12/5 よしみさん）：文節の切れ目にだけ <wbr> を入れて、keep-all で折り返す
+(function(){
+  var H=/[ぁ-ゟ]/, P=/[、。！？!?…）」』】〉》♪〜]/;
+  function seg(t){
+    var out=[], cur='';
+    for(var i=0;i<t.length;i++){
+      var c=t[i], n=t[i+1]; cur+=c;
+      if(n===undefined) break;
+      var brk=false;
+      if(P.test(c) && !P.test(n)) brk=true;                       // 、。の後
+      else if(H.test(c) && !H.test(n) && !P.test(n) && n!=='ー' && !/[おご]/.test(c)) brk=true; // ひらがな→漢字・カタカナ・英字など（「お正月」「ご飯」のお・ごは切らない）
+      else if(/[「『（【]/.test(n) && cur.length>1) brk=true;          // かっこの前
+      else if(cur.length>=3 && /[のはがをにでとへ]/.test(c) && H.test(n) && /[\u30A0-\u30FF\u4E00-\u9FFF]/.test(t[i-1]) && !/[ぁぃぅぇぉっゃゅょゎんのはがをにでともへてただすねよなるりれらう]/.test(n)) brk=true; // 漢字・カタカナ＋助詞の後
+      if(brk){ out.push(cur); cur=''; }
+    }
+    if(cur) out.push(cur);
+    // 長すぎる切れ目（11字以上）は、まん中に近い「て・で・に・が・は・を・と」の後で2つに分ける
+    var res=[];
+    out.forEach(function(x){
+      var q=[x];
+      while(q.length){ var y=q.shift(); if(y.length<11){ res.push(y); continue; }
+        var best=-1, bd=99;
+        for(var j=3;j<y.length-3;j++){ var cj=y[j], nj=y[j+1];
+          if(/[てでにがはをと、]/.test(cj) && H.test(nj) && !/[ぁぃぅぇぉっゃゅょゎんただすねよるれらう、。]/.test(nj)){ var dd=Math.abs(j+1-y.length/2); if(dd<bd){bd=dd;best=j+1;} } }
+        if(best<0){ res.push(y); } else { q.unshift(y.slice(best)); res.push(y.slice(0,best)); }
+      }
+    });
+    return res;
+  }
+  function run(root){
+    if(!root) return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), list=[], x;
+    while((x=w.nextNode())){ if(x.nodeValue.trim().length>6 && !(x.parentNode.closest&&x.parentNode.closest('script,style,code'))) list.push(x); }
+    list.forEach(function(tn){
+      var parts=seg(tn.nodeValue); if(parts.length<2) return;
+      var f=document.createDocumentFragment();
+      parts.forEach(function(p,i){ f.appendChild(document.createTextNode(p)); if(i<parts.length-1) f.appendChild(document.createElement('wbr')); });
+      tn.parentNode.replaceChild(f,tn);
+    });
+    root.classList.add('jp-phrase');
+  }
+  window.__jpPhrase=run;
+  ['q-malaysia'].forEach(function(id){ run(document.getElementById(id)); });
+  [].forEach.call(document.querySelectorAll('.ad-top'),run);
+})();
 // ===== ここから：12月のアドベントカレンダーの JS（2026-12-04） =====
 (function(){
   var box=document.getElementById('advent'); if(!box) return;
@@ -5107,6 +5153,7 @@ var DIAL=null;
     card.innerHTML=cd+'<span class="ad-day">12月'+n+'日の窓</span>'+h;
     card.classList.toggle('sp',!!k);
     if((k||n>=20)&&!reduce){ var CF=['✨','⭐','🎉','💛','🌟','🎊']; for(var c=0;c<18;c++){ var f=document.createElement('span'); f.className='ad-cf'; f.textContent=CF[c%CF.length]; f.style.left=(Math.random()*94)+'%'; f.style.animationDelay=(Math.random()*.6)+'s'; f.style.fontSize=(14+Math.random()*10)+'px'; card.appendChild(f); } }
+    if(window.__jpPhrase) window.__jpPhrase(card);
     card.hidden=false; card.style.animation='none'; void card.offsetWidth; card.style.animation='';
   }
   for(var n=1;n<=25;n++){
