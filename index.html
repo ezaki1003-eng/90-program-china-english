@@ -141,66 +141,86 @@ html.bigger .wrap{zoom:1.4}
 .cheer::before{content:"🌸 "}
 .coach{background:var(--warm);color:var(--warm-ink);border-radius:14px;padding:20px 18px;border:2px solid var(--warm-ink);display:flex;flex-direction:column;gap:10px}
 .coach h2{font-family:var(--display);font-size:22px;margin:0}
-/* ===== ここから：プチプチ（2026-11-21 見本） ===== */
-.pp{margin-top:6px;padding-top:14px;border-top:2px dashed var(--warm-ink)}
-.pp h3{margin:0 0 4px;font-size:18px}
-.pp-sub{margin:0 0 8px;font-size:15px}
-.pp-sheet{position:relative;padding:16px 10px 12px;border-radius:18px;
-  background:linear-gradient(160deg,#eaf5fb 0%,#f4eefa 55%,#fdeef2 100%);
-  box-shadow:0 6px 18px rgba(80,90,140,.15),inset 0 0 0 2px #cfe0ee;overflow:hidden;-webkit-user-select:none;user-select:none}
-.pp-sheet::before{content:"";position:absolute;inset:6px;border-radius:14px;border:2px dashed rgba(255,255,255,.9);pointer-events:none}
-.pp-head{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;font-size:14px;color:#5a5a8a;position:relative}
-.pp-head b{font-size:16px;color:#d9534f}
-.pp-hint{font-size:13px}
-.pp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;justify-items:center;position:relative}
-.pp-b{position:relative;width:100%;max-width:64px;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pp-b svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .12s;filter:drop-shadow(0 3px 3px rgba(60,70,120,.18))}
-.pp-b:not(.pop):hover svg{transform:scale(1.06)}
-.pp-b:focus-visible{outline:3px solid #7aa7d9;outline-offset:2px;border-radius:12px}
-.pp-b.pop svg{animation:ppSquash .28s ease-out forwards;filter:none}
-@keyframes ppSquash{0%{transform:scale(1)}40%{transform:scale(1.18,.7)}100%{transform:scale(.92,.86)}}
-.pp-b .fill{transition:opacity .2s}
-.pp-b.pop .fill{opacity:.28}
-.pp-b .shine,.pp-b .shine2{transition:opacity .15s}
-.pp-b.pop .shine,.pp-b.pop .shine2{opacity:0}
-.pp-b .wr{opacity:0}
-.pp-b.pop .wr{opacity:.55}
-.pp-word{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#d9534f;pointer-events:none;white-space:nowrap;animation:ppWord .7s ease-out forwards}
-@keyframes ppWord{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}30%{opacity:1;transform:translate(-50%,-110%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}
-.pp-emo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;pointer-events:none;animation:ppEmo .5s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes ppEmo{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
-.pp-spark{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;animation:ppSpark .5s ease-out forwards;z-index:3}
-@keyframes ppSpark{from{transform:translate(0,0);opacity:.9}to{transform:translate(var(--dx),var(--dy));opacity:0}}
-.pp-dots{display:flex;justify-content:center;gap:5px;margin-top:12px;position:relative}
-.pp-dots i{width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #b9cde0;transition:background .2s}
-.pp-dots i.on{background:#f08a6b;border-color:#f08a6b}
-/* プレゼント */
-.pp-gift{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);z-index:5;pointer-events:none;animation:ppFade 2.6s ease forwards}
-@keyframes ppFade{0%,80%{opacity:1}100%{opacity:0}}
-.pp-gift .g{position:relative;width:150px;height:170px}
-.pp-gift .box{position:absolute;left:25px;bottom:10px;width:100px;height:72px;border-radius:6px;background:#f08a8a;animation:ppBox .4s ease-out both}
-.pp-gift .box::before{content:"";position:absolute;left:43px;top:0;width:14px;height:100%;background:#ffd45c}
-.pp-gift .lid{position:absolute;left:18px;bottom:80px;width:114px;height:24px;border-radius:6px;background:#e66f73;animation:ppLid 1s ease-out .45s both}
-.pp-gift .lid::before{content:"";position:absolute;left:50px;top:0;width:14px;height:100%;background:#ffd45c}
-.pp-gift .lid::after{content:"🎀";position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-size:30px}
-.pp-gift .pop{position:absolute;left:-30px;right:-30px;top:0;text-align:center;opacity:0;animation:ppPop .7s cubic-bezier(.3,1.6,.5,1) .7s forwards}
-.pp-gift .pop span{display:block;font-size:58px;line-height:1}
-.pp-gift .pop em{display:inline-block;margin-top:2px;padding:2px 10px;border-radius:12px;background:#fff;color:#d8344a;font-style:normal;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-@keyframes ppBox{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-@keyframes ppLid{0%{transform:none;opacity:1}40%{transform:translate(-30px,-50px) rotate(-35deg);opacity:1}100%{transform:translate(-60px,-20px) rotate(-70deg);opacity:0}}
-@keyframes ppPop{from{transform:translateY(60px) scale(.3);opacity:0}to{transform:none;opacity:1}}
-.pp-conf{position:absolute;top:0;width:7px;height:11px;border-radius:2px;pointer-events:none;z-index:6;animation:ppFall 1.8s ease-in forwards}
-@keyframes ppFall{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),330px) rotate(var(--rot));opacity:0}}
-.pp-done{display:none;margin-top:10px;padding:14px;border-radius:16px;background:#fff;color:#5a3a00;border:2px solid #f0b4bf;text-align:center;font-size:17px;line-height:1.7;box-shadow:0 4px 12px rgba(240,138,107,.15)}
-.pp-done.show{display:block;animation:ppUp .35s ease-out}
-@keyframes ppUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-.pp-done small{display:block;margin-top:4px;font-size:14px;color:#8a6a3a}
-.pp-got{display:block;font-weight:700;color:#d8344a}
-.pp-got b{font-size:30px;display:block;line-height:1.3}
-.pp-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pp-snd,.pp-again{font:inherit;font-size:15px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--warm-ink);background:transparent;color:var(--warm-ink);cursor:pointer}
-.pp-again{background:var(--warm);border-width:2px;font-size:16px;padding:8px 16px;margin-top:10px}
-@media (prefers-reduced-motion:reduce){.pp-b.pop svg{animation:none}}
+/* 2026-12-04 ちなコーチのマレーシアの日常 */
+#q-malaysia{border-color:#8fd8b5}
+#q-malaysia[open]{border-color:#2e9e6e;background:linear-gradient(170deg,#effbf4 0%,#fffbea 55%,#fff1ea 100%)}
+#q-malaysia[open]>summary{color:#1f6b4a}
+#q-malaysia .ans{color:#2f2a22}
+.my-hero{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 12px;border-radius:16px;background:#fff;border:2px dashed #f6c945;text-align:center}
+.my-hero span{font-size:34px;line-height:1.2}
+.my-hero p{margin:0;font-weight:700;font-size:17px;line-height:1.8;color:#5a3a10}
+ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.my-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:14px;background:#fff;border:2px solid #cdeedd;line-height:1.7;color:#2f2a22}
+.my-card:nth-child(3n+2){border-color:#ffe08a}.my-card:nth-child(3n){border-color:#ffc9d6}
+.my-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#effbf4;font-size:26px}
+.my-card b{display:block;font-size:18px;color:#1f6b4a}
+.my-card span{display:block;font-size:17px;font-weight:500}
+.my-card small{display:block;margin-top:4px;font-size:14px;color:#6b5a40}
+.my-link{display:inline-block;margin-top:6px;font-size:16px;font-weight:700;color:#1f6b4a;text-decoration:underline;text-underline-offset:3px}
+.my-foot{margin:0;font-size:16px;line-height:1.8;color:#2f2a22}
+/* ===== ここから：12月のアドベントカレンダー（2026-12-04） ===== */
+.ad{margin-top:6px;padding-top:14px;border-top:2px dashed var(--warm-ink)}
+.ad-top{margin:0 0 16px;padding:14px 12px;border-radius:18px;background:linear-gradient(170deg,#fff6f6 0%,#fffbea 60%,#eefaf3 100%);border:2px solid #f3b9b9}
+.ad-top .ad{margin-top:0;padding-top:0;border-top:0}
+.ad h3{margin:0 0 4px;font-size:19px}
+.ad-sub{margin:0 0 10px;font-size:16px;line-height:1.7}
+.ad-sheet{position:relative;overflow:hidden;padding:16px 10px 14px;border-radius:18px;background:linear-gradient(170deg,#1d4f43 0%,#22604f 55%,#2b6e57 100%);box-shadow:0 6px 18px rgba(20,60,45,.25)}
+.ad-sheet::before{content:"";position:absolute;inset:6px;border-radius:14px;border:2px dashed rgba(255,255,255,.35);pointer-events:none}
+.ad-snow{position:absolute;top:-12px;color:#fff;opacity:.7;font-size:12px;pointer-events:none;animation:adSnow linear infinite}
+@keyframes adSnow{to{transform:translateY(460px) translateX(14px)}}
+.ad-grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ad-w{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;aspect-ratio:1;padding:0;border-radius:10px;border:2px solid #f3d27a;background:#fff8ea;color:#7a3b1d;font:inherit;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ad-w small{font-size:11px;font-family:var(--body);font-weight:700}
+.ad-w .ad-ic{font-size:20px;line-height:1}
+.ad-w.lock{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.7);cursor:default}
+.ad-w.today{border-color:#ff6b6b;box-shadow:0 0 0 3px #ffd45c;animation:adGlow 1.6s ease-in-out infinite}
+.ad-w.today small{color:#c62828}
+@keyframes adGlow{50%{box-shadow:0 0 0 5px #ffd45c88}}
+.ad-w.open{background:#ffe9ef;border-color:#f5a3bc}
+.ad-w.x25{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;gap:8px;padding:10px;font-size:18px}
+.ad-w:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+.ad-w.pop{animation:adPop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes adPop{from{transform:scale(.6)}to{transform:none}}
+.ad-card{margin-top:10px;padding:14px;border-radius:16px;background:#fff;color:#5a3a00;border:2px solid #f0b4bf;text-align:center;font-size:17px;line-height:1.8;box-shadow:0 4px 12px rgba(240,138,107,.15);animation:adUp .35s ease-out}
+.ad-card[hidden]{display:none}
+@keyframes adUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.ad-card .ad-day{display:block;font-size:15px;color:#8a6a3a}
+.ad-card .ad-gift{display:block;font-weight:700;color:#d8344a}
+.ad-card .ad-gift b{display:block;font-size:40px;line-height:1.3}
+.ad-card small{display:block;margin-top:4px;font-size:14px;color:#8a6a3a}
+.ad-card{position:relative;overflow:hidden}
+.ad-card.sp{background:linear-gradient(160deg,#fffbe6 0%,#fff0f6 55%,#eef6ff 100%);border:3px solid #f5c542;box-shadow:0 0 0 4px #fff3c4,0 6px 18px rgba(245,197,66,.35)}
+.ad-sp-h{display:block;margin:2px 0 4px;font-size:19px;font-weight:800;color:#b7791f}
+.ad-en{display:block;margin:6px 0 0;font-size:26px;font-weight:800;color:#1f4f8a;font-family:Georgia,serif;letter-spacing:.5px}
+.ad-en-ja{display:block;font-size:15px;color:#4a5a7a}
+.ad-cd{display:block;margin:0 auto 8px;padding:6px 14px;width:max-content;max-width:100%;border-radius:999px;background:#c62828;color:#fff;font-size:20px;font-weight:800;box-shadow:0 4px 12px rgba(198,40,40,.3);animation:adCd .7s cubic-bezier(.3,1.8,.5,1)}
+.ad-cd small{display:block;font-size:12px;color:#ffe0e0;margin:0}
+.ad-cd b{font-size:40px;margin:0 4px;color:#ffd45c;line-height:1.1}
+.ad-cd.x b{font-size:26px;color:#fff}
+@keyframes adCd{0%{transform:scale(0) rotate(-12deg)}100%{transform:none}}
+.ad-sp-foot{display:block;margin-top:6px;font-size:15px;font-weight:700;color:#2e7d4f}
+.ad-nc-big{display:block;width:96px;height:96px;margin:4px auto;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(150,120,200,.35);object-fit:cover}
+.ad-nc-say{display:block;margin:4px auto 8px;padding:8px 12px;max-width:280px;border-radius:14px;background:#f3edff;color:#5b3fa0;font-weight:700;font-size:16px}
+.ad-w.sp{background:linear-gradient(160deg,#fff6c9,#ffe3f0);border-color:#f5c542;box-shadow:0 0 0 2px #fff3c4}
+.ad-w .ad-nc{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.ad-cf{position:absolute;top:-24px;pointer-events:none;animation:adCf 1.8s ease-in forwards}
+@keyframes adCf{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(340px) rotate(260deg);opacity:0}}
+.ad-foot{margin:8px 0 0;font-size:14px;text-align:center;color:var(--warm-ink)}
+@media (prefers-reduced-motion:reduce){.ad-snow,.ad-w.today,.ad-w.pop,.ad-card{animation:none}}
+/* 江崎より */
+.esaki{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:120px}
+.esaki h2{font-family:var(--display);font-size:22px;margin:0;color:var(--accent-ink)}
+.esaki-msg{margin:0;font-weight:700;font-size:18px;line-height:1.95}
+.esaki-msg .ln{display:block}.esaki-msg .ln.p{margin-top:12px}
+.esaki-sign{margin:0;text-align:right;font-family:var(--display);font-weight:700;font-size:18px}
+.esaki-sign::before{content:"— "}
+.esaki-h{margin:8px 0 0;font-weight:700;font-size:19px;color:var(--accent-ink)}
+.esaki-os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.esaki-os button{font:inherit;font-size:18px;font-weight:700;padding:12px 8px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
+.esaki-os button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.esaki-os button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.esaki-steps[hidden]{display:none}
+.esaki-tip{margin:0;font-size:17px;padding:10px 12px;border-radius:10px;background:var(--warm);color:var(--warm-ink);line-height:1.7}
 /* ===== ここまで ===== */
 
 .coach-msg{margin:0;font-weight:700;font-size:19px;line-height:1.95}
@@ -507,8 +527,19 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
 
   <header>
     <h1>困ったときガイド</h1>
-    <p data-t="55">あてはまるものをタップすると、答えが開きます。受講生の皆さんから届いた質問、約1,300件をもとに作りました。</p>
+    <p data-t="55">あてはまるものをタップすると、答えが開きます。</p>
   </header>
+  <section class="ad-top" aria-label="12月のアドベントカレンダー">
+      <!-- ===== ここから：12月のアドベントカレンダーの HTML（2026-12-04） ===== -->
+      <div class="ad" id="advent">
+        <h3>🎄 12月のアドベントカレンダー</h3>
+        <p class="ad-sub">12月1日から25日まで、毎日1つずつ窓が開きます。<br>今日の窓をタップすると、ちなコーチからのひとことと、小さなプレゼントが出てきます🎁<br>ときどき「とくべつな窓」もかくれています✨ 20日からは、クリスマスまでのカウントダウン🎄<br>開けそびれた日の窓も、あとから開けられます。</p>
+        <div class="ad-sheet"><div class="ad-grid" role="group" aria-label="12月のアドベントカレンダー"></div></div>
+        <div class="ad-card" aria-live="polite" hidden></div>
+        <p class="ad-foot">25日まで、毎日ひとつずつ。一緒にクリスマスまで歩いていきましょう⛄</p>
+      </div>
+      <!-- ===== ここまで ===== -->
+  </section>
   <div class="dial" role="group" aria-labelledby="dial-h">
         <p class="dial-head" id="size-h">🔠 文字の大きさ（見えにくいときは、ここを押してください）</p>
     <div class="size-btns" role="group" aria-labelledby="size-h">
@@ -2315,7 +2346,8 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <ul class="ts-points">
           <li><svg class="ts-ic" aria-hidden="true"><use href="#ts-book"/></svg><span data-t="1511">専門の単語は、<b>単語帳にはほとんどのっていない</b><small>病院や仕事、趣味などの単語です</small></span></li>
           <li><svg class="ts-ic" aria-hidden="true"><use href="#ts-search"/></svg><span data-t="1512">使う場面の前に<b>調べて、メモ</b>しておく<small>出会ったその場で調べるのも、遠回りに見えて、身につきやすいです</small></span></li>
-        </ul>
+        </ul>
+
         <p class="cheer" data-t="639">全部を覚えておかなくて大丈夫。必要なときに、調べればいいんです。</p>
       </div>
     </details>
@@ -4291,12 +4323,47 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <div class="cw-box"><p class="note" data-t="535"><b>ちなコーチって、こんな人</b></p>
         <ul class="steps">
           <li><span data-t="536">実は、人前で話すのは苦手だそうです。</span></li>
-          <li><span data-t="537">15年前、カナダに7か月留学しました。</span></li>
+          <li><span data-t="537">15年前、カナダに7か月留学しました。</span></li>
+
+
+
         </ul></div>
         <p class="note" data-t="543">Discordの「<a class="in" href="https://discord.com/channels/1214839485364305960/1538371130669138060" target="_top">ちなの楽屋トーク</a>」では、ちなコーチが海外での暮らしや、ふとした気づきを、気軽につぶやいています。</p>
         </div>
+        <p class="note">🌴 マレーシアでの毎日のようすは、「<a class="in" href="#q-malaysia">ひと休み：ちなコーチのマレーシアの日常</a>」にまとめています。</p>
         <p class="note" data-t="544">ちなコーチのご家族の動画もあります。タッセーさんが娘さんのお誕生日会のために作ったものを、ちなコーチが受講生の皆さんに向けてシェアしてくれました。よかったら見てみてくださいね。</p>
         <a class="btn" href="https://discord.com/channels/1214839485364305960/1326404839546294315/1444902493489336360" target="_top"><svg aria-hidden="true"><use href="#i-video"/></svg>ご家族の動画の投稿を見る（Discord）</a>
+      </div>
+    </details>
+    <details id="q-malaysia" data-y="まれーしあ にちじょう せいかつ くらし ぺなん へいず あつい がっこう むすめ おまつり でぃーぱばり たんじょうび えれべーたー びよういん じむ ちゅうしゃ びーる といれ りょこう ひとやすみ ちなこーち かいがい" data-k="マレーシア 日常 生活 暮らし ペナン ヘイズ 暑い 学校 娘 お祭り ディーパバリ 誕生日 エレベーター 美容院 ジム 注射 ビール トイレ 旅行 ひと休み ちなコーチ 海外">
+      <summary>🌴 ひと休み：ちなコーチのマレーシアの日常</summary>
+      <div class="ans">
+        <div class="my-hero"><span aria-hidden="true">🌴☀️🏝️</span><p>勉強の合間に、ちょっとひと休み。<br>きまぐれラジオや「ちなの楽屋トーク」で話した、<br>わたしのマレーシアの毎日です🌴<br><small style="font-size:14px">— ちなコーチ</small></p></div>
+        <ul class="my-list">
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🏝️</span><div><b>住んでいるのは、ペナン</b><span>今わたしはペナンにいます。マレーシアは、ペナンとクアラルンプールしかまだ行ったことがないんです。</span><small>📻 きまぐれラジオ 11/19</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🛒</span><div><b>帰ってきたなあ〜</b><span>ペナン帰ってきました。スーパーの中をはだしで走る子どもたち、安いローカルフード、運転マナーを守らない人….帰ってきたなあ〜。やっぱり、ペナンも好きです。</span><small>💬 楽屋トーク 8/25</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🇬🇧</span><div><b>「シェジュール」に頭がフリーズ</b><span>マレーシアは、イギリス英語よりなんだけど、シンガポールも同じくイギリス英語寄り。イギリス英語の「スケジュール」（シェジュールに近い音）が、どうも慣れなくて、一瞬、頭がフリーズする。</span><small>💬 楽屋トーク 8/19</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">☀️</span><div><b>マレーシアは相変わらず暑い。そしてヘイズ</b><span>マレーシアは相変わらず暑いんですけれども、今年はヘイズ（煙のもや）がかなりひどくて、わたしもずっと声が変な感じだし、娘も鼻水が出てて…。クアラルンプールなんて、空気が悪すぎて学校が休みになってるんですよ。ヘイズの数値、今100超えてるっぽい…。今日は、はちみつ紅茶と一緒に朝活です。のど、よくなれ。</span><small>📻 きまぐれラジオ 9/25・10/12　💬 楽屋トーク 8/27</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🌏</span><div><b>まわりの英語は「第2言語」</b><span>わたしが住んでいるマレーシアは、タクシーの運転手さんから、スーパーのレジの方まで、ふつうに英語が話せます。マレーシアは英語が第2言語。いつも聞いている英語は、シンプルですよ。やっぱり、シンプルで分かりやすいが1番かな。</span><small>📻 きまぐれラジオ 11/23・語り</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🎒</span><div><b>学校は9月スタート</b><span>本日より、娘のインターが開講です！日常が帰ってきたー。マレーシアの学校は9月スタートで、娘はレセプションという学年に進級。日本でいう年長さんっていう感じかな。ナーサリー、レセプション、Year 1、Year 2…と数字がどんどん大きくなっていきます。</span><small>💬 楽屋トーク 8/26</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🏫</span><div><b>いろんな子がいる学校</b><span>マレーシアのいいところは、多民族を子どもに見せられること。眼鏡をかけてる子もいれば、肌の色が違う子も、目の色が違う子も、髪の毛の色が違う子も、宗教が違うから布を頭からかぶってる子もいて。いろんな子がいるんです。</span><small>📻 きまぐれラジオ 11/6</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🪔</span><div><b>ディーパバリと、お祝い続きの季節</b><span>インドのお祭り「ディーパバリ」で、娘がインドの衣装を着て学校の発表会に行きました。衣装はネットで1,500〜2,000円くらい。先生たちも衣装を着て、最後は親もステージで踊るんです。親がとにかく楽しんで、その姿を子どもに見せる。ここから、インドのお正月、中国のお正月、マレーのお正月…とお祝い続きで、花火が毎日毎日上がる季節になっていきます。</span><a class="my-link" href="https://discord.com/channels/1214839485364305960/1538371130669138060/1568093522622419005" target="_top">📷 この日の写真を見る（楽屋トーク）</a><small>📻 きまぐれラジオ 11/5・11/6　💬 楽屋トーク 11/6</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🎁</span><div><b>プレゼントでクローゼットがいっぱい</b><span>マレーシアの誕生日パーティーは、開く側がご飯代も会場代も全部払うんです。そのかわり、来る人がご飯代くらいのプレゼントを持ってきてくれる。去年は25個くらいプレゼントをもらってしまって、我が家は全然広くないので、クローゼットいっぱいに。2、3か月に1回ずつ小分けにして開けてるので、まだ去年のプレゼントがあるんです。</span><small>📻 きまぐれラジオ 11/25</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🛗</span><div><b>顔認証のエレベーターで「ストレンジャー」</b><span>うちのマンションのエレベーターは顔認証なんです。母が遊びに来たとき、ちゃんと登録したのに「ストレンジャー（見知らぬ人）」と出て、どの階にも止まれなくなって、「助けて」って電話がかかってきました。母、無事に見つかりました…！！</span><small>📻 きまぐれラジオ 11/11　💬 楽屋トーク 11/11</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">💇</span><div><b>美容院の鏡に、クモ</b><span>マレーシアの美容院でパソコンをカチャカチャやってたら、目の前の鏡に、まあまあ大きめのクモがサーッと現れたんです。そしたら美容師さんが笑って「クモいるね」っていう、そんな接客でした（笑）日本だったら、どうでしょうね。</span><small>📻 きまぐれラジオ 9/23</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🏋️</span><div><b>筋トレも、トレーナーさんと英語で</b><span>マレーシアのジムなので、トレーナーさんも全部英語。でも、ジムに行くと、わたしめっちゃ英語下手になるんですよ。筋トレ中は脳みそがいっぱいで、ふだんなら出てくる単語が出てこない。10年以上続かなかった筋トレが、気づいたら約2年続いています。キツすぎて、もはやメンタルトレーニングだと思ってる（笑）</span><small>📻 きまぐれラジオ 9/15　💬 楽屋トーク 9/6・9/16</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">💻</span><div><b>お気に入りの場所</b><span>部屋の写真、撮ってみた！いつもここで、音声配信したり、みんなに返信を書いたり、台本書いたり、撮影したり、英語の勉強したり。わたしのお気に入りの場所です！ちなみに、椅子はニトリ。</span><small>💬 楽屋トーク 9/14</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🐠</span><div><b>ペット飼ってしまった…？</b><span>ペット飼ってしまった…旅行が行きづらくなる…。違う違う！！！魚たち、ようこそ我が家へっ！！！ 海外にいると、ペットを飼っている日本人はほぼいなくて。マレーシアで出会ったお友だちは、猫2匹とシンガポールに移るのに100万円かかったそうっ！</span><small>💬 楽屋トーク 9/12・9/13</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🗓️</span><div><b>毎週木曜日は撮影の日</b><span>毎週、木曜日は勉強＋撮影の日です。ただ〜、台本が間に合わず、撮影は明日に変更…！！こういう調整、ときに必要です。0か100か、白か黒かの思考ではなく、調整できる人が、継続、習慣化ができる人。</span><small>💬 楽屋トーク 8/27</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">💉</span><div><b>注射が全然痛くない！</b><span>海外を転々としていて、予防接種をちゃんと打てていなかったので、こっちのかかりつけの病院で順番に打ってもらってるんですけど、マレーシアの注射が全然痛くないんですよ。その感動をシェアしたくて。</span><small>📻 きまぐれラジオ 10/16</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🍺</span><div><b>生ビールが飲みたい</b><span>こっちはあんまり生ビールが飲めなくって。瓶のビールで、ドラフトビールがないお店が多いので。だから、日本の生ビール、絶対飲みたい。泡ふわふわ、最高ですよね。</span><small>📻 きまぐれラジオ 9/9</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🚻</span><div><b>トイレの床は、べちゃべちゃ</b><span>マレーシアのトイレは、床がべちゃべちゃなので、来る人は気をつけてくださいね。ズボンの丈が長いと、すぐべちゃべちゃになります。いろんな宗教の方が集まっているから、トイレットペーパーを使わない文化の人もいるんです。</span><small>📻 きまぐれラジオ 11/23</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">🇸🇬</span><div><b>おとなりの国、シンガポールへ</b><span>フライト1時間半の旅、行ってきます。マレーシアの空港、極寒…。シンガポールでは「大衆酒場」に行ったら、家族3人で25,000円…ぎょぎょ。サイゼリヤ、ドンキ、スシロー…とんかつマメゾンまであって、わたしは終始「東京みたい」とビルを見上げる田舎者でした（笑）</span><small>💬 楽屋トーク 8/16〜8/23</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">✈️</span><div><b>国内旅行は「九州に行く」くらい</b><span>シンガポールのすぐ上にあるジョホールバルに行ってきました。気持ちとしては、九州行くとか、四国行くみたいな感じ。飛行機で1時間くらい。シンガポールに住むお友だち家族と会って、レゴランドに行ってきました。</span><small>📻 きまぐれラジオ 11/19・11/23</small></div></li>
+          <li class="my-card"><span class="my-ic" aria-hidden="true">👋</span><div><b>お迎えで毎週聞かれる「How was your weekend?」</b><span>わたしは娘を学校に迎えに行くと、毎回ママ友やパパ友に会うんです。月曜日、火曜日は大体「How was your weekend?」って聞いてもらえるから、何を言うかは先に決めておいたほうがいいかなと思います。</span><small>📻 きまぐれラジオ 11/10</small></div></li>
+        </ul>
+        <a class="btn" href="https://discord.com/channels/1214839485364305960/1538371130669138060/1538373020865790062" target="_top">💬 「ちなの楽屋トーク」をはじめから読む（写真もあります）</a>
+        <p class="my-foot">「ちなの楽屋トーク」は、ちなコーチだけが書ける部屋です。読んだら、コメントではなくスタンプで反応してくださいね。<br>ラジオや楽屋トークで新しいお話が出たら、ここに足していきます🌺</p>
       </div>
     </details>
     <details id="q-tasse" data-y="たっせー たっせーさん たっせい だれ どんなひと ちなこーち だんな おっと ごしゅじん たいだん じっせきしゃ ぜろきせい 0きせい せんじかん まいにち あさ しゅんかんえいさくぶん たっせーこうし こうしのたっせー たっせーせんせい" data-k="タッセー タッセーさん 達成 誰 どんな人 ちなコーチ 旦那 夫 ご主人 対談 実績者 0期生 1400時間 毎日 朝 瞬間英作文 メッセージ タッセー講師 講師のタッセーさん">
@@ -4459,19 +4526,31 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <h2 id="coach-h">英語をがんばるあなたへ</h2>
     <p class="coach-msg" data-t="306"><span class="ln"><span class="cw">英語を学ぶ中で、</span><span class="cw">思うように進まなかったり、</span><span class="cw">自信がなくなったりする日も</span><span class="cw">あると思います。</span></span><span class="ln p"><span class="cw">それでも、</span><span class="cw">英語を学ぼうと</span><span class="cw">一歩を踏み出したあなたは、</span><span class="cw">もう前に進んでいます。</span></span><span class="ln p"><span class="cw">毎日少しずつでも、</span><span class="cw">ゆっくりでも大丈夫。</span></span><span class="ln"><span class="cw">あなたのペースで</span><span class="cw">積み重ねていきましょう。</span></span><span class="ln p"><span class="cw">英語ができるようになった先には、</span><span class="cw">今まで知らなかった世界や、</span><span class="cw">新しい出会いが</span><span class="cw">待っています。</span></span><span class="ln p"><span class="cw">その未来を、</span><span class="cw">一緒に目指していきましょうね。</span></span><span class="ln p"><span class="cw">あなたの挑戦を、</span><span class="cw">心から応援しています。</span></span></p>
     <p class="coach-sign">ちなコーチ</p>
-    <!-- ===== ここから：プチプチの HTML ===== -->
-    <div class="pp" id="puchi">
-      <h3>✨ 今日の「できた」の数だけ、プチプチ</h3>
-      <p class="pp-sub">今日できたことを思いうかべながら、好きなプチプチをつぶしてみてくださいね。<br>どこか1つに、<b>プレゼント入り</b>が隠れています🎁</p>
-      <div class="pp-sheet">
-        <div class="pp-head"><span class="pp-hint">あと <b class="pp-left">20</b> こ</span><span class="pp-hint">🎁 どこかな？</span></div>
-        <div class="pp-grid" role="group" aria-label="プチプチ"></div>
-        <div class="pp-dots" aria-hidden="true"></div>
-      </div>
-      <div class="pp-row"><button type="button" class="pp-snd" aria-pressed="false">🔈 小さい音：なし</button></div>
-      <div class="pp-done" aria-live="polite"><div class="pp-msg"></div><button type="button" class="pp-again">新しいプチプチ</button></div>
+  </section>
+  <section class="esaki" id="esaki" aria-labelledby="esaki-h">
+    <h2 id="esaki-h">✉️ このガイドを作っている ezaki-🌈 より</h2>
+    <p class="esaki-msg"><span class="ln">この「こまったときガイド」は、ezaki-🌈 が作っています。</span><span class="ln p">「こんなことも載せてほしい」<br>「こんなことも分かったらいいな」<br>そして、勉強を進めていく中での、あなたの「困った」も、ぜひ教えてください。</span><span class="ln p">あなたが感じていることは、きっと他の誰かも感じていること。<b>みんなで分け合えば、誰かの助けになります。</b></span><span class="ln p">このガイドは、私一人ではなく、<b>みんなで一緒に作っていきたい</b>と思っています。あなたの一言が、次に悩んでいる誰かを助けるかもしれません。</span><span class="ln p">いつでも気軽に、ezaki-🌈 にDMください。お待ちしています😊</span></p>
+    <p class="esaki-sign"><span class="esaki-name">ezaki-🌈</span></p>
+    <p class="esaki-h">Discordで ezaki-🌈 にDM（メッセージ）を送るやり方</p>
+    <p class="note">Discordでの名前は <code>ezaki-🌈（サポーター）</code> です。</p>
+    <div class="esaki-os" role="group" aria-label="使っているもの">
+      <button type="button" data-os="sp" aria-pressed="true">📱 スマホ</button>
+      <button type="button" data-os="pc" aria-pressed="false">💻 パソコン</button>
     </div>
-    <!-- ===== ここまで ===== -->
+    <ol class="steps esaki-steps" data-os="sp">
+      <li><span>Discordを開いて、90プログラムのサーバーに入ります。</span></li>
+      <li><span>どこかの部屋を開いて、<b>右上の「人のマーク👥」</b>をタップします。名前の一覧が出てきます。（ezaki-🌈 の投稿から探してもOKです。下の💡を見てください）</span></li>
+      <li><span>一覧から「<b class="esaki-name">ezaki-🌈（サポーター）</b>」をさがして、タップします。</span></li>
+      <li><span>出てきた画面で<b>「メッセージ」</b>をタップします。</span></li>
+      <li><span>下の文字を書くところに書いて、送信（紙ひこうきのマーク）を押せば、できあがりです。</span></li>
+    </ol>
+    <ol class="steps esaki-steps" data-os="pc" hidden>
+      <li><span>Discordを開いて、90プログラムのサーバーに入ります。</span></li>
+      <li><span>どこかの部屋を開くと、<b>右側に名前の一覧</b>が出ます。（出ていないときは、右上の「人のマーク👥」をクリック）</span></li>
+      <li><span>一覧から「<b class="esaki-name">ezaki-🌈（サポーター）</b>」をさがして、クリックします。</span></li>
+      <li><span>小さな窓が出たら、いちばん下の<b>「メッセージを送信」</b>のところに書いて、<code>Enter</code>キーを押せば、できあがりです。</span></li>
+    </ol>
+    <p class="esaki-tip">💡 部屋の中で ezaki-🌈 の投稿を見つけたら、名前やアイコンをタップ（クリック）しても、同じ画面が出てDMできます。<br>うまく送れないときは、「<a class="in" href="https://discord.com/channels/1214839485364305960/1443454925433606317" target="_top">質問部屋（システムについて）</a>」に書いてもらっても大丈夫です。</p>
   </section>
 </div>
 
@@ -4604,7 +4683,7 @@ document.getElementById('pick').addEventListener('click',function(){
     ["📒","ノート・記録・アプリ",["q-kiroku-note","q-kiroku-rec","q-kiroku-app","q-kiroku-way"],"kiroku"],
     ['😟','不安になったとき',['q-anxious','q-noresult','q-stuckhard','q-phone','q-negative','q-compare','q-forget','q-comeback','q-sick','q-t44','q-bored','q-rq-2']],
     ['🎤','セミナー・ラジオ',['q-t1','q-t2','q-t3','q-t4','q-archive','q-radio','q-radiohow','q-offkai','q-t52','q-rq-1','q-rq-2','q-rq-3','q-rq-4','q-rq-5','q-rq-6','q-rq-7','q-rq-8','q-rq-9','q-rq-10','q-rq-11']],
-    ['<svg class="th-av"><use href="#i-av-china"/></svg>','ちなコーチのこと',['q-coachwho','q-media','q-tasse','q-90chan','q-tasse-eigomimi','q-withyou','q-t54','q-t28','q-reasons','q-t47']],
+    ['<svg class="th-av"><use href="#i-av-china"/></svg>','ちなコーチのこと',['q-coachwho','q-malaysia','q-media','q-tasse','q-90chan','q-tasse-eigomimi','q-withyou','q-t54','q-t28','q-reasons','q-t47']],
     ['<svg class="th-av"><use href="#i-av-tasse"/></svg>','タッセーさんの回答',['q-tasse','q-tasse-eigomimi','q-e-we','q-ai-start'],'tasse'],
     ['📺','ちなコーチのYouTubeなど',['q-media'],'q-media',null,'動画・音声・ブログ']
   ];
@@ -4977,98 +5056,117 @@ var DIAL=null;
 
 
 <script>
-// ===== ここから：プチプチの JS（2026-11-21 見本） =====
+// ===== ここから：12月のアドベントカレンダーの JS（2026-12-04） =====
 (function(){
-  var box=document.getElementById('puchi'); if(!box) return;
-  var grid=box.querySelector('.pp-grid'), sheet=box.querySelector('.pp-sheet'), leftEl=box.querySelector('.pp-left'), dots=box.querySelector('.pp-dots'),
-      done=box.querySelector('.pp-done'), msg=box.querySelector('.pp-msg'), again=box.querySelector('.pp-again'), snd=box.querySelector('.pp-snd');
-  var N=20, popped=0, giftAt=-1, got=null, lastW=-1;
+  var box=document.getElementById('advent'); if(!box) return;
+  var grid=box.querySelector('.ad-grid'), sheet=box.querySelector('.ad-sheet'), card=box.querySelector('.ad-card');
+  // 日本の日付で「今日」を決める（12月なら日にち、1〜2月は全部開く、それ以外はまだ）
+  var j=new Date(Date.now()+9*3600*1000), m=j.getUTCMonth(), d=j.getUTCDate();
+  var today = m===11 ? d : (m<=1 ? 25 : 0);
   var WORDS=[
-    '順調に進んでますよ。<br>素晴らしい。','素晴らしい歩みです。','今日も頑張った私って、<br>自分を褒めてください。',
-    'わ、今めちゃくちゃ<br>頑張ってるじゃん。','あせらなくて大丈夫です。<br>できることから、<br>少しずつ始めてみてくださいね。',
-    '失敗は大歓迎。<br>まずは、やってみましょう。','ここは、あなたのペースで<br>進んでいい場所です。',
-    '今日もコツコツと英語学習を積み上げて、<br>最高な1日にしましょう。','5分でも、今日できた！',
-    '完ぺきでなくても、<br>ちゃんと前に進んでいますよ。','前に進んでいる自分に、<br>120点をあげてください。',
-    '毎日の学習を積み上げている事実だけで、<br>120点満点です。','今日できたことに目を向けて、<br>自分に小さな丸をあげてください。',
-    '一歩を踏み出したあなたは、<br>もう前に進んでいます。','あなたのペースが、<br>一番の近道です。','あなたの挑戦を、<br>心から応援しています。'
+    '12月、はじまりましたね。<br>今年いちばん頑張った自分を、<br>思い出してみてください。',
+    '5分でも、今日できた！',
+    'あせらなくて大丈夫です。<br>できることから、少しずつ。',
+    '前に進んでいる自分に、<br>120点をあげてください。',
+    '失敗は大歓迎。<br>まずは、やってみましょう。',
+    '寒い日は、あたたかい飲み物と<br>いっしょに英語を。',
+    'ここは、あなたのペースで<br>進んでいい場所です。',
+    '今日できたことに目を向けて、<br>自分に小さな丸をあげてください。',
+    'わ、今めちゃくちゃ<br>頑張ってるじゃん。',
+    '完ぺきでなくても、<br>ちゃんと前に進んでいますよ。',
+    'あなたのペースが、<br>一番の近道です。',
+    '忙しい12月。<br>1文だけ声に出せたら、それで花丸です。',
+    '毎日の学習を積み上げている事実だけで、<br>120点満点です。',
+    '休んだ日があっても大丈夫。<br>また今日から始めればいいんです。',
+    '一歩を踏み出したあなたは、<br>もう前に進んでいます。',
+    '順調に進んでますよ。<br>素晴らしい。',
+    '今日も頑張った私って、<br>自分を褒めてください。',
+    '仲間の日報に、<br>スタンプでエールを送ってみませんか。',
+    '素晴らしい歩みです。',
+    '今年のはじめの自分に、<br>今の自分を見せてあげたいですね。',
+    '今日もコツコツと英語学習を積み上げて、<br>最高な1日にしましょう。',
+    '冬至の日。ここから少しずつ、<br>昼も、あなたの英語も、のびていきます。',
+    'あと少しでクリスマス。<br>自分へのごほうびも忘れずに。',
+    'クリスマスイブですね。<br>今年も一緒に頑張ってくれて、<br>ありがとうございます。',
+    'メリークリスマス！🎄<br>あなたの挑戦を、<br>心から応援しています。'
   ];
-  // 形（72×72）。プチプチは少し小さめに描いて、まわりにすき間
-  function petals(n,r,pr){ var s=''; for(var k=0;k<n;k++){ var a=Math.PI*2*k/n-Math.PI/2; s+='<circle cx="'+(36+r*Math.cos(a)).toFixed(1)+'" cy="'+(36+r*Math.sin(a)).toFixed(1)+'" r="'+pr+'"/>'; } return s; }
-  var SHAPES=[
-    {n:'まる', d:'<circle cx="36" cy="36" r="30"/>'},
-    {n:'ハート', d:'<path d="M36 64C14 49 5 36 5 24 5 14 13 7 22 7c6 0 11 3 14 8 3-5 8-8 14-8 9 0 17 7 17 17 0 12-9 25-31 40z"/>'},
-    {n:'星', d:'<path d="M36 4l9.5 20.5 22.5 2.6-16.7 15.4 4.6 22.2L36 53.5 16.1 64.7l4.6-22.2L4 27.1l22.5-2.6z" stroke-linejoin="round" stroke-width="6"/>'},
-    {n:'花', d:petals(6,17,14)+'<circle cx="36" cy="36" r="16"/>'},
-    {n:'クローバー', d:petals(4,14,15)},
-    {n:'しかく', d:'<rect x="8" y="8" width="56" height="56" rx="16"/>'}
-  ];
-  var COLORS=['#9fd3f5','#f7a8c4','#ffd36e','#a8dfb4','#c7b3f2','#ffb98a'];
-  var EMO=['☕','🍊','⛄','❄️','✨','🧣','🍠','🌸','⭐'];
-  // プレゼントの中身：絵（e）と名前（t）は必ず同じものにする（🍓はいちご、🍰はショートケーキ）
-  var GIFT=[{e:'🍰',t:'いちごのショートケーキ'},{e:'☕',t:'あったかココア'},{e:'🍊',t:'あまーいみかん'},{e:'🎂',t:'お祝いのケーキ'},{e:'🍠',t:'ほくほく焼きいも'},{e:'💐',t:'きれいな花束'},{e:'🍓',t:'あまーいいちご'}];
-  var POPW=['ぷちっ','ぷち','ぽんっ','ぷちっ'];
-  var uid=0;
-  function bubble(shape,c){
-    var id='ppg'+(uid++);
-    return '<svg viewBox="0 0 72 72" aria-hidden="true"><defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="'+c+'" stop-opacity=".85"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs>'+
-      '<g class="fill" fill="url(#'+id+')" stroke="url(#'+id+')">'+shape.d+'</g>'+
-      '<ellipse class="shine" cx="26" cy="22" rx="9" ry="5" fill="#fff" opacity=".85" transform="rotate(-30 26 22)"/>'+
-      '<circle class="shine2" cx="44" cy="46" r="3" fill="#fff" opacity=".5"/>'+
-      '<path class="wr" d="M22 34l8 4 6-5 8 5 7-3M26 44l7-2 6 3 7-2" stroke="'+c+'" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+  // プレゼント：絵（e）と名前（t）は必ず同じものにする
+  // プレゼント：絵（e）と名前（t）は必ず同じものにする（12/4 よしみさん：大人がワクワクする、クリスマスらしいもの）
+  var GIFT=[{e:'🍪',t:'ジンジャーブレッドのクッキー'},{e:'☕',t:'シナモン香るホットココア'},{e:'🕯️',t:'いい香りのアロマキャンドル'},{e:'🍷',t:'あったかいホットワイン'},{e:'🧣',t:'カシミヤのマフラー'},{e:'🍞',t:'シュトーレンをひと切れ'},{e:'✨',t:'イルミネーションの夜のお散歩'},{e:'🍫',t:'ちょっといい高級チョコ'},{e:'🎬',t:'好きな映画とポップコーンの夜'},{e:'🧴',t:'いい香りのハンドクリーム'},{e:'♨️',t:'温泉でのんびり時間'},{e:'🧸',t:'ふかふかのブランケット'},{e:'📖',t:'あたらしい洋書を1冊'},{e:'🍰',t:'ホテルのクリスマスケーキ'},{e:'💐',t:'冬の花束'},{e:'🫖',t:'ゆっくり楽しむ紅茶の時間'},{e:'🎶',t:'クリスマスソングのレコード'},{e:'🧁',t:'雪だるまのカップケーキ'},{e:'🥂',t:'きらきらのシャンパン'},{e:'🌟',t:'ツリーのてっぺんの星'},{e:'🍗',t:'ローストチキン'},{e:'🛁',t:'ぽかぽかゆず湯'},{e:'🎁',t:'リボンのかかった小箱'},{e:'🎅',t:'サンタさんからの手紙'},{e:'🎄',t:'光るクリスマスツリー'}];
+  var ICONS=['❄️','⛄','🔔','⭐','🧦','🎀','🕯️','❄️','🍪','🎁'];
+  var KEY='komatta-advent-2026', opened={};
+  try{ opened=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ opened={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(opened)); }catch(_){} }
+  // とくべつな窓：人ごとにランダムで、だいたい5日に1回（1〜5・6〜10・11〜15・16〜20・21〜24日から1日ずつ）。そのうち1日は90ちゃんが来る日、1日は英語が出てくる日
+  var SP={}, seed=null;
+  try{ seed=JSON.parse(localStorage.getItem(KEY+'-sp')||'null'); }catch(_){}
+  if(!seed||!seed.d||seed.d.length!==5||seed.e==null){
+    var c0=Math.floor(Math.random()*5), e0=(c0+1+Math.floor(Math.random()*4))%5;
+    seed={d:[1,6,11,16,21].map(function(a,i){ var len=i===4?4:5; return a+Math.floor(Math.random()*len); }),c:c0,e:e0,p:Math.floor(Math.random()*6)};
+    try{ localStorage.setItem(KEY+'-sp',JSON.stringify(seed)); }catch(_){}
   }
-  // 音（最初はなし）
-  var soundOn=false, ac=null;
-  try{ soundOn=localStorage.getItem('komatta-pp-sound')==='1'; }catch(_){}
-  function showSnd(){ snd.textContent=soundOn?'🔈 小さい音：あり':'🔈 小さい音：なし'; snd.setAttribute('aria-pressed',soundOn?'true':'false'); }
-  showSnd();
-  snd.addEventListener('click',function(){ soundOn=!soundOn; showSnd(); try{ localStorage.setItem('komatta-pp-sound',soundOn?'1':'0'); }catch(_){} if(soundOn) popSound(); });
-  function popSound(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
-    var t=ac.currentTime, o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(900+Math.random()*300,t); o.frequency.exponentialRampToValueAtTime(180,t+.07);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.05,t+.005); g.gain.exponentialRampToValueAtTime(.0001,t+.09); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.1); }catch(_){} }
-  function chime(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
-    [784,988,1319,1568].forEach(function(f,k){ var t=ac.currentTime+k*.11, o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(f,t);
-      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.03,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.35); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+.4); }); }catch(_){} }
-  function sparks(el){ var r=el.getBoundingClientRect(), s=sheet.getBoundingClientRect(), x=r.left-s.left+r.width/2, y=r.top-s.top+r.height/2, cols=['#ffd45c','#f6a5c0','#8fd19e','#9ad0f5'];
-    for(var k=0;k<6;k++){ var a=Math.PI*2*k/6+Math.random()*.5, d=26+Math.random()*10, p=document.createElement('span'); p.className='pp-spark'; p.style.left=x+'px'; p.style.top=y+'px'; p.style.background=cols[k%4]; p.style.setProperty('--dx',(Math.cos(a)*d).toFixed(1)+'px'); p.style.setProperty('--dy',(Math.sin(a)*d).toFixed(1)+'px'); sheet.appendChild(p); (function(p){ setTimeout(function(){ p.remove(); },600); })(p); } }
-  function confetti(){ var w=sheet.clientWidth, cols=['#f6a5c0','#ffd45c','#8fd19e','#9ad0f5','#ffb36b','#c3a6f0'];
-    for(var n=0;n<26;n++){ var c=document.createElement('span'); c.className='pp-conf'; c.style.left=(w/2+(Math.random()*60-30))+'px'; c.style.background=cols[n%6]; c.style.setProperty('--dx',(Math.random()*w*0.9-w*0.45).toFixed(0)+'px'); c.style.setProperty('--rot',(Math.random()*540-270).toFixed(0)+'deg'); c.style.animationDelay=(Math.random()*.4).toFixed(2)+'s'; sheet.appendChild(c); (function(c){ setTimeout(function(){ c.remove(); },2400); })(c); } }
-  function giftShow(){ got=GIFT[Math.floor(Math.random()*GIFT.length)]; var g=document.createElement('div'); g.className='pp-gift';
-    g.innerHTML='<div class="g"><span class="box"></span><span class="lid"></span><span class="pop"><span>'+got.e+'</span><em>'+got.t+'</em></span></div>'; sheet.appendChild(g); confetti(); if(soundOn) setTimeout(chime,700); setTimeout(function(){ g.remove(); },2700); }
-  function pickW(){ var k; do{ k=Math.floor(Math.random()*WORDS.length); }while(k===lastW); lastW=k; return WORDS[k]; }
-  function update(){ leftEl.textContent=N-popped; [].forEach.call(dots.children,function(el,k){ el.classList.toggle('on',k<popped); }); }
-  function build(){
-    grid.innerHTML=''; dots.innerHTML=''; popped=0; got=null; giftAt=Math.floor(Math.random()*N); done.classList.remove('show');
-    var lastS=-1;
-    for(var k=0;k<N;k++){
-      var si; do{ si=Math.floor(Math.random()*SHAPES.length); }while(si===lastS); lastS=si;
-      var b=document.createElement('button'); b.type='button'; b.className='pp-b'; b.setAttribute('aria-label',SHAPES[si].n+'のプチプチ');
-      b.innerHTML=bubble(SHAPES[si],COLORS[(k+si)%COLORS.length]); b.dataset.k=k; grid.appendChild(b);
-      dots.appendChild(document.createElement('i'));
-    }
-    update();
+  seed.d.forEach(function(x,i){ SP[x]= i===seed.c ? 'nc' : i===seed.e ? 'en' : 'sp'; });
+  var EN=[['You\'re doing great!','順調だね、すごいよ！'],['Little by little.','少しずつ、少しずつ。'],['Take it easy.','無理しないでね。'],['Happy holidays!','楽しい休みを過ごしてね！'],['I\'m proud of you.','あなたを誇りに思うよ。'],['Keep going!','その調子で続けよう！']];
+  var SPGIFT=[{e:'🫖',t:'ホテルのアフタヌーンティー'},{e:'💎',t:'きらきらのアクセサリー'},{e:'🚄',t:'冬のひとり旅'},{e:'🎆',t:'冬の花火'},{e:'💆',t:'ごほうびのマッサージ'}];
+  var FACE=(document.querySelector('#q-90chan .nc-face-img')||{}).src||'';
+  // ゆっくり降る雪
+  var reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){}
+  if(!reduce){ for(var s=0;s<12;s++){ var f=document.createElement('span'); f.className='ad-snow'; f.textContent='❄'; f.style.left=(Math.random()*95)+'%'; f.style.fontSize=(9+Math.random()*8)+'px'; f.style.animationDuration=(7+Math.random()*6)+'s'; f.style.animationDelay=(-Math.random()*10)+'s'; sheet.insertBefore(f,grid); } }
+  function face(b,n){
+    var isOpen=!!opened[n], lock=n>today;
+    b.className='ad-w'+(lock?' lock':'')+(isOpen?' open':'')+(isOpen&&SP[n]?' sp':'')+(n===today&&!isOpen?' today':'')+(n===25?' x25':'');
+    var ic = lock ? '🔒' : (isOpen ? (SP[n]==='nc'&&FACE ? '<img class="ad-nc" alt="90ちゃん" src="'+FACE+'">' : SP[n]==='en' ? '🔤' : SP[n] ? SPGIFT[seed.d.indexOf(n)].e : GIFT[n-1].e) : ICONS[n%ICONS.length]);
+    var label = n===25 ? '25 クリスマス' : String(n);
+    b.innerHTML = n===25 ? '<span class="ad-ic">'+ic+'</span>'+label+(n===today&&!isOpen?' <small>きょう</small>':'')
+                         : '<span class="ad-ic">'+ic+'</span>'+n+(n===today&&!isOpen?'<small>きょう</small>':'');
+    b.disabled=lock;
+    b.setAttribute('aria-label','12月'+n+'日'+(lock?'（まだ開けられません）':isOpen?'（開けた窓）':'の窓'));
   }
-  grid.addEventListener('pointerdown',function(e){
-    var b=e.target.closest('.pp-b'); if(!b || b.classList.contains('pop')) return;
-    e.preventDefault();
-    b.classList.add('pop'); b.setAttribute('aria-label','つぶしたプチプチ'); popped++; update();
-    var k=+b.dataset.k;
-    if(k===giftAt){ var em=document.createElement('span'); em.className='pp-emo'; em.textContent='🎁'; b.appendChild(em); giftShow(); }
-    else{
-      var w=document.createElement('span'); w.className='pp-word'; w.textContent=POPW[Math.floor(Math.random()*POPW.length)]; b.appendChild(w); setTimeout(function(){ w.remove(); },750);
-      if(Math.random()<0.22){ var em2=document.createElement('span'); em2.className='pp-emo'; em2.textContent=EMO[Math.floor(Math.random()*EMO.length)]; b.appendChild(em2); }
-      if(Math.random()<0.2) sparks(b);
-      if(soundOn) popSound();
+  function show(n){
+    var g=GIFT[n-1], k=SP[n], h='';
+    if(k==='nc'){
+      h='<span class="ad-sp-h">🎓 90ちゃんが遊びに来たよ！</span>'+(FACE?'<img class="ad-nc-big" alt="90ちゃん" src="'+FACE+'">':'')
+       +'<span class="ad-nc-say">今日は、90ちゃんからもプレゼント！<br>いつも頑張っているあなたに、<br>ぎゅっと応援を送るね💛</span>'
+       +'<span class="ad-gift"><b>'+g.e+'</b>'+g.t+'をどうぞ</span><b>'+WORDS[n-1]+'</b><small>— ちなコーチ</small>';
+    }else if(k==='en'){
+      var en=EN[(seed.p||0)%EN.length];
+      h='<span class="ad-sp-h">🔤 今日は、英語のひとこと ✨</span><span class="ad-en">'+en[0]+'</span><span class="ad-en-ja">（'+en[1]+'）</span>'
+       +'<span class="ad-sp-foot">声に出して、自分に言ってみてくださいね🗣️</span>'
+       +'<span class="ad-gift"><b>'+g.e+'</b>'+g.t+'をどうぞ</span><b>'+WORDS[n-1]+'</b><small>— ちなコーチ</small>';
+    }else if(k==='sp'){
+      var sg=SPGIFT[seed.d.indexOf(n)];
+      h='<span class="ad-sp-h">✨ おめでとう！ とくべつな窓 ✨</span><span class="ad-gift"><b>'+sg.e+'</b>'+sg.t+'をどうぞ</span>'
+       +'<b>'+WORDS[n-1]+'</b><small>— ちなコーチ</small><span class="ad-sp-foot">今日は、いいことがありそうな日🍀</span>';
+    }else{
+      h='<span class="ad-gift"><b>'+g.e+'</b>'+g.t+'をどうぞ</span><b>'+WORDS[n-1]+'</b><small>— ちなコーチ</small>';
     }
+    var cd='';
+    if(n>=20&&n<=24) cd='<span class="ad-cd"><small>クリスマスまで</small>あと<b>'+(25-n)+'</b>日！🎄</span>';
+    if(n===25) cd='<span class="ad-cd x"><b>Merry Christmas!</b>🎅🎄🎁</span>';
+    card.innerHTML=cd+'<span class="ad-day">12月'+n+'日の窓</span>'+h;
+    card.classList.toggle('sp',!!k);
+    if((k||n>=20)&&!reduce){ var CF=['✨','⭐','🎉','💛','🌟','🎊']; for(var c=0;c<18;c++){ var f=document.createElement('span'); f.className='ad-cf'; f.textContent=CF[c%CF.length]; f.style.left=(Math.random()*94)+'%'; f.style.animationDelay=(Math.random()*.6)+'s'; f.style.fontSize=(14+Math.random()*10)+'px'; card.appendChild(f); } }
+    card.hidden=false; card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+  }
+  for(var n=1;n<=25;n++){
+    var b=document.createElement('button'); b.type='button'; b.dataset.n=n; face(b,n); grid.appendChild(b);
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.ad-w'); if(!b||b.disabled) return;
+    var n=+b.dataset.n; opened[n]=1; save(); face(b,n);
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    show(n);
     try{ if(navigator.vibrate) navigator.vibrate(12); }catch(_){}
-    if(popped===N){
-      msg.innerHTML=(got?'<span class="pp-got">🎁 プレゼントを見つけました！<b>'+got.e+'</b>'+got.t+'をどうぞ</span>':'')+'ぜんぶ、つぶせました！<br>たくさんの「できた」、すてきです。<br><b>'+pickW()+'</b><small>— ちなコーチ</small>';
-      setTimeout(function(){ done.classList.add('show'); },k===giftAt?2000:400);
-    }
   });
-  // キーボードでも押せるように
-  grid.addEventListener('click',function(e){ if(e.detail!==0) return; var b=e.target.closest('.pp-b'); if(b) b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); });
-  again.addEventListener('click',build);
-  build();
+})();
+// 江崎へのDM：スマホ／パソコンの切りかえ
+(function(){
+  var box=document.getElementById('esaki'); if(!box) return;
+  var btns=box.querySelectorAll('.esaki-os button'), lists=box.querySelectorAll('.esaki-steps');
+  [].forEach.call(btns,function(b){ b.addEventListener('click',function(){
+    [].forEach.call(btns,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+    [].forEach.call(lists,function(l){ l.hidden = l.dataset.os!==b.dataset.os; });
+  }); });
 })();
 // ===== ここまで =====
 </script>
@@ -5133,6 +5231,9 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['12/4','q-malaysia','新しく「🌴 ひと休み：ちなコーチのマレーシアの日常」を入れました。きまぐれラジオや楽屋トークで話してくれた、暑さ・学校・お祭り・誕生日パーティーなど、マレーシアの毎日を集めています'],
+    ['12/4','advent','ページの一番上に、12月の「アドベントカレンダー」が登場しました🎄 25日まで毎日1つずつ窓が開いて、ちなコーチのひとことと小さなプレゼントが出てきます'],
+    ['12/4','esaki','いちばん下に「このガイドを作っている ezaki-🌈 より」を入れました。載せてほしいことや困りごとは、いつでも ezaki-🌈 にDMください（DMの送り方つき）✉️'],
     ['12/3','q-shunkan-many','ちなコーチの週報まとめ（12/3）から、皆さんの変化を「瞬間英作文が口から出てこない」「リーディングはどう進める？」「AI学習」「続かない・時間がとれない」に入れました🌱'],
     ['12/3','q-studyplus','「スタディプラスってなに？」に、新しくできた「やることリスト」の使い方を足しました✅'],
     ['12/3','q-vpn','新しく「LINEの『困ったとき』を押しても、1回で開かない」を入れました。海外で VPN を使っている方は、VPN を切ってから開くと開きやすくなります'],
@@ -5145,7 +5246,7 @@ var DIAL=null;
     ['11/28','q-eiken','11/28のセミナー「英語の資格試験」の内容を入れました。英検（受け方・合格点・日程／勉強の仕方／当日）と「TOEICのこと」が新しく入り、「英検やTOEICは、受けたほうがいい？どれから受ける？」も詳しくなりました'],
     ['11/27','q-hanon','新しく「英語のハノンは、紙の本と電子書籍、どちらがいい？」と「瞬間英作文の we は、なぜ you じゃないの？」を入れました。多聴voiceの項目にちなコーチの言葉、セミナーの項目に「Discordの名前で入る」、仲間のAIの工夫も1つ増えました'],
     ['11/24','q-ai-start','新しく「日報でよく見る『AI学習』って、なに？どうやって使うの？」を入れました（AIの使い方と、はじめの一歩）。仲間のAIの工夫も1つ増えました'],
-    ['11/21','puchi','一番下が、いろんな形の「プチプチ」になりました。どこか1つにプレゼントが隠れています🎁'],
+    ['11/21','advent','一番下が、いろんな形の「プチプチ」になりました。どこか1つにプレゼントが隠れています🎁'],
     ['11/21','kufu','「🌷 仲間の工夫」に、新しく4人の工夫が入りました（疲れた日・時間・続ける）'],
     ['11/17','q-t34','瞬間英作文のPart3：「後半」は10番から／リーディングへ進む目安と、後半の練習のゴールを分けて書きました'],
     ['11/16','best5','「よく聞かれる質問 ベスト5」を、上の方に置きました'],
@@ -5173,7 +5274,7 @@ var DIAL=null;
 
   // ---- 5. "did this solve it?" ----
   document.querySelectorAll('details').forEach(function(d){
-    var ans=d.querySelector(':scope > .ans'); if(!ans||!d.id) return;
+    var ans=d.querySelector(':scope > .ans'); if(!ans||!d.id||d.id==='q-malaysia') return;
     var box=document.createElement('div'); box.className='solved';
     box.innerHTML='<p>この答えで、すっきりしましたか？</p><div class="sv-btns"><button type="button" data-v="ok">😊 分かった！</button><button type="button" data-v="ng">😢 まだこまっている</button></div><p class="sv-msg" hidden></p>';
     var m=box.querySelector('.sv-msg');
