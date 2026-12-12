@@ -94,17 +94,19 @@ a.in{color:var(--accent);font-weight:700;text-decoration:underline;text-underlin
 .empty{color:var(--ink);font-weight:700;text-align:center}
 code{font-family:inherit;background:var(--ph);padding:1px 6px;border-radius:6px;font-weight:700}
 @media (prefers-reduced-motion:reduce){summary::after{transition:none}}
-.dial{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.dial-head{margin:0;font-weight:700;font-size:18px;color:var(--accent-ink)}
+.dial{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.new-list li[hidden]{display:none}
+.nl-morebtn{display:block;margin:8px auto 0;font:inherit;font-size:16px;font-weight:700;padding:6px 18px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
+.dial-head{margin:0;font-weight:700;font-size:16px;color:var(--accent-ink)}
 .dial-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.dial-btns button{font:inherit;font-size:18px;font-weight:700;padding:12px 8px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
+.dial-btns button{font:inherit;font-size:17px;font-weight:700;padding:6px 8px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
 .dial-btns button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .dial-btns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (min-width:560px){.dial-btns{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dial-btns button[data-d="y"]{grid-column:1/-1}
 .size-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.size-btns button{font:inherit;font-size:18px;font-weight:700;padding:12px 8px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
-.size-btns button[data-z="big"]{font-size:22px}
+.size-btns button{font:inherit;font-size:17px;font-weight:700;padding:6px 8px;border-radius:12px;border:2px solid var(--accent);background:var(--card);color:var(--accent-ink);cursor:pointer}
+.size-btns button[data-z="big"]{font-size:20px}
 .size-btns button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .size-btns button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 html.big .wrap{zoom:1.2}
@@ -532,6 +534,11 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <button type="button" class="hits-clear" id="hits-clear">検索をやめて、全部表示する</button>
   </div>
 
+  <div class="newbox">
+    <p class="themes-h">🆕 最近増えた・変わった項目</p>
+    <ul class="new-list" id="newlist"></ul>
+  </div>
+
   <section class="ad-top" aria-label="12月のアドベントカレンダー">
       <!-- ===== ここから：12月のアドベントカレンダーの HTML（2026-12-04） ===== -->
       <div class="ad" id="advent">
@@ -544,11 +551,10 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
       <!-- ===== ここまで ===== -->
   </section>
   <div class="dial" role="group" aria-labelledby="dial-h">
-        <p class="dial-head" id="size-h">🔠 文字の大きさ（見えにくいときは、ここを押してください）</p>
+        <p class="dial-head" id="size-h">🔠 文字の大きさ</p>
     <div class="size-btns" role="group" aria-labelledby="size-h">
       <button type="button" data-z="" aria-pressed="true">普通</button>
       <button type="button" data-z="big" aria-pressed="false">大きく</button>
-      <button type="button" data-z="bigger" aria-pressed="false">もっと大きく</button>
     </div>    <p class="dial-head" id="dial-h">📱 スマホの言葉を、やさしくする</p>
     <div class="dial-btns">
       <button type="button" data-d="" aria-pressed="true">普通</button>
@@ -560,38 +566,6 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
       <button type="button" data-d="y" aria-pressed="false">スマホの言葉をやさしく</button>
     </div>
   </div>
-  <div class="best5" id="best5" role="group" aria-labelledby="best5-h">
-    <p class="themes-h b5-h" id="best5-h" data-t="1316">🏅 よく聞かれる質問 ベスト5</p>
-    <p class="note b5-lead" data-t="1317">質問部屋に、とくに多く届いた質問です。押すと、答えが開きます。</p>
-    <div class="b5-btns">
-      <button type="button" data-go="q-t30"><span class="b5-ic" aria-hidden="true">🪜</span><span data-t="1319">文法ドリルは、完ぺきにしてから次へ？</span></button>
-      <button type="button" data-go="q-shunkan"><span class="b5-ic" aria-hidden="true">📘</span><span data-t="1318">瞬間英作文は、アプリ？本？</span></button>
-      <button type="button" data-go="q-typelist"><span class="b5-ic" aria-hidden="true">🗺️</span><span data-t="1321">何から、どの順番で？（一覧表）</span></button>
-      <button type="button" data-go="q-90audio"><span class="b5-ic" aria-hidden="true">🎧</span><span data-t="1322">毎朝の音声が届かない</span></button>
-      <button type="button" data-go="q-tacho-script"><span class="b5-ic" aria-hidden="true">🔊</span><span data-t="1320">英文を見ると、音声が止まる</span></button>
-    </div>
-  </div>
-  <div class="pickq" id="pickq" role="group" aria-labelledby="pickq-h">
-    <p class="themes-h b5-h" id="pickq-h" data-t="1323">🔎 文字を打たずに探す（選ぶだけ）</p>
-    <p class="pq-path" id="pq-path" hidden></p>
-    <p class="pq-q" id="pq-q" aria-live="polite"></p>
-    <div class="pq-btns" id="pq-btns"></div>
-    <div class="pq-nav" id="pq-nav" hidden>
-      <button type="button" id="pq-back">◀ 戻る</button>
-      <button type="button" id="pq-top">↺ はじめから</button>
-    </div>
-  </div>
-  <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">90プログラムって、どんなところ？</h2>
-    <p class="about-lead" data-t="56">ちなコーチと一緒に、大人が英語を学び直すスクールです。</p>
-    <ul class="about-list">
-      <li data-t="290"><b>ゴール</b>　挫折しない英語学習を身につけること。</li>
-      <li data-t="291"><b>順番</b>　文法 → 読む → 聞く → 話す、の順に一歩ずつ。最初の90日は「文法の土台」づくりです。</li>
-      <li data-t="293"><b>ペース</b>　1日のノルマはありません。完ぺきを目指さず、自分のペースで大丈夫です。</li>
-      <li data-t="294"><b>仲間</b>　Discordで、同じように学ぶ仲間とはげまし合えます。</li>
-    </ul>
-    <p class="about-msg" data-t="57">いろいろな事情で、英語から離れてしまう時期があっても大丈夫です。今は思うようにできなくても、また始めたくなったとき、いつでも帰ってこられる場所が、90プログラムです。<br>ここは、皆さんの場所。同じように学ぶ仲間が、待っています。</p>
-  </section>
 
   <div class="stage" role="group" aria-labelledby="stage-h">
     <p class="themes-h" id="stage-h">🧭 いまのあなたに合わせて探す</p>
@@ -608,9 +582,15 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <div class="theme-btns" id="theme-btns"></div>
   </div>
 
-  <div class="newbox">
-    <p class="themes-h">🆕 最近増えた・変わった項目</p>
-    <ul class="new-list" id="newlist"></ul>
+  <div class="pickq" id="pickq" role="group" aria-labelledby="pickq-h">
+    <p class="themes-h b5-h" id="pickq-h" data-t="1323">🔎 文字を打たずに探す（選ぶだけ）</p>
+    <p class="pq-path" id="pq-path" hidden></p>
+    <p class="pq-q" id="pq-q" aria-live="polite"></p>
+    <div class="pq-btns" id="pq-btns"></div>
+    <div class="pq-nav" id="pq-nav" hidden>
+      <button type="button" id="pq-back">◀ 戻る</button>
+      <button type="button" id="pq-top">↺ はじめから</button>
+    </div>
   </div>
 
 <a class="pick" href="#study" id="pick">
@@ -4566,6 +4546,17 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <p class="coach-msg" data-t="306"><span class="ln"><span class="cw">英語を学ぶ中で、</span><span class="cw">思うように進まなかったり、</span><span class="cw">自信がなくなったりする日も</span><span class="cw">あると思います。</span></span><span class="ln p"><span class="cw">それでも、</span><span class="cw">英語を学ぼうと</span><span class="cw">一歩を踏み出したあなたは、</span><span class="cw">もう前に進んでいます。</span></span><span class="ln p"><span class="cw">毎日少しずつでも、</span><span class="cw">ゆっくりでも大丈夫。</span></span><span class="ln"><span class="cw">あなたのペースで</span><span class="cw">積み重ねていきましょう。</span></span><span class="ln p"><span class="cw">英語ができるようになった先には、</span><span class="cw">今まで知らなかった世界や、</span><span class="cw">新しい出会いが</span><span class="cw">待っています。</span></span><span class="ln p"><span class="cw">その未来を、</span><span class="cw">一緒に目指していきましょうね。</span></span><span class="ln p"><span class="cw">あなたの挑戦を、</span><span class="cw">心から応援しています。</span></span></p>
     <p class="coach-sign">ちなコーチ</p>
   </section>
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">90プログラムって、どんなところ？</h2>
+    <p class="about-lead" data-t="56">ちなコーチと一緒に、大人が英語を学び直すスクールです。</p>
+    <ul class="about-list">
+      <li data-t="290"><b>ゴール</b>　挫折しない英語学習を身につけること。</li>
+      <li data-t="291"><b>順番</b>　文法 → 読む → 聞く → 話す、の順に一歩ずつ。最初の90日は「文法の土台」づくりです。</li>
+      <li data-t="293"><b>ペース</b>　1日のノルマはありません。完ぺきを目指さず、自分のペースで大丈夫です。</li>
+      <li data-t="294"><b>仲間</b>　Discordで、同じように学ぶ仲間とはげまし合えます。</li>
+    </ul>
+    <p class="about-msg" data-t="57">いろいろな事情で、英語から離れてしまう時期があっても大丈夫です。今は思うようにできなくても、また始めたくなったとき、いつでも帰ってこられる場所が、90プログラムです。<br>ここは、皆さんの場所。同じように学ぶ仲間が、待っています。</p>
+  </section>
 </div>
 
 <script>
@@ -4901,7 +4892,7 @@ var DIAL=null;
   zb.forEach(function(b){
     b.addEventListener('click',function(){ var z=b.getAttribute('data-z'); size(z); try{ localStorage.setItem(ZKEY,z); }catch(e){} });
   });
-  try{ var sv=localStorage.getItem(ZKEY); if(sv==='big'||sv==='bigger') size(sv); }catch(e){}
+  try{ var sv=localStorage.getItem(ZKEY); if(sv==='big'||sv==='bigger') size('big'); }catch(e){}
 
   try{ var saved=localStorage.getItem(KEY); if(saved) apply(saved); }catch(e){}
 })();
@@ -5320,13 +5311,20 @@ var DIAL=null;
     ['10/24','q-t10','Discordの操作を「スマホ」「パソコン」に分けました']
   ];
   var nl=document.getElementById('newlist');
-  if(nl) NEWS.slice(0,10).forEach(function(n){
+  var nlCount=0;
+  if(nl) NEWS.slice(0,12).forEach(function(n){
     var el=document.getElementById(n[1]); if(!el) return;
-    var li=document.createElement('li'), d=document.createElement('span'); d.className='nd'; d.textContent=n[0];
+    if(nlCount>=10) return; nlCount++;
+    var li=document.createElement('li'); if(nlCount>5){ li.hidden=true; li.className='nl-more'; } var d=document.createElement('span'); d.className='nd'; d.textContent=n[0];
     var b=document.createElement('button'); b.type='button'; b.textContent=n[2];
     b.addEventListener('click',function(){ if(el.tagName==='DETAILS') openItem(el); else { clearSearch(); hits.hidden=true; el.hidden=false; el.scrollIntoView({behavior:'smooth',block:'start'}); } });
     li.appendChild(d); li.appendChild(b); nl.appendChild(li);
   });
+  if(nl && nlCount>5){
+    var mb=document.createElement('button'); mb.type='button'; mb.className='nl-morebtn'; mb.textContent='▼ もっと見る';
+    mb.addEventListener('click',function(){ var open=mb.getAttribute('aria-expanded')==='true'; nl.querySelectorAll('.nl-more').forEach(function(x){ x.hidden=open; }); mb.setAttribute('aria-expanded',String(!open)); mb.textContent=open?'▼ もっと見る':'▲ たたむ'; });
+    mb.setAttribute('aria-expanded','false'); nl.parentNode.appendChild(mb);
+  }
 
   // ---- 5. "did this solve it?" ----
   document.querySelectorAll('details').forEach(function(d){
