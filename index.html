@@ -30,11 +30,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19p
 header h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.35;margin:0;text-wrap:balance}
 header p{margin:6px 0 0;color:var(--sub);font-size:17px}
 .search{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
-.search input{width:100%;font:inherit;font-size:19px;padding:14px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.search-h{display:block;margin-bottom:6px;font-weight:800;font-size:21px;color:var(--ink)}
+.search-h small{display:block;font-size:15px;font-weight:600;color:var(--sub)}
+.search input{width:100%;font:inherit;font-size:22px;padding:17px 16px;border-radius:14px;border:3px solid var(--accent);background:var(--card);color:var(--ink)}
 .search input:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
 .sbox{display:flex;gap:8px}
 .sbox input{flex:1;min-width:0}
-.sbtn{display:flex;align-items:center;gap:4px;flex:none;padding:0 14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.sbtn{display:flex;align-items:center;gap:4px;flex:none;padding:0 18px;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
 .sbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .hits{scroll-margin-top:120px;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:var(--card);border:1.5px solid var(--accent)}
 .hits[hidden]{display:none}
@@ -516,6 +518,20 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <h1>困ったときガイド</h1>
     <p data-t="55">あてはまるものをタップすると、答えが開きます。</p>
   </header>
+  <div class="search">
+    <label for="q" class="search-h">🔍 言葉で探す<small>ひらがなでも大丈夫です</small></label>
+    <form class="sbox" id="sform" role="search">
+      <input id="q" type="search" placeholder="例：音声、iPad" autocomplete="off" enterkeyhint="search">
+      <button type="submit" class="sbtn" aria-label="探す"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>探す</button>
+    </form>
+  </div>
+    <div class="qchips" role="group" aria-label="よく調べられることば"><span class="qchips-h">よく調べられる言葉（押すと探します）</span><button type="button" data-q="スタンプ">スタンプ</button><button type="button" data-q="90audio">90audio</button><button type="button" data-q="入れない">入れない</button><button type="button" data-q="セミナー">セミナー</button><button type="button" data-q="日報">日報</button><button type="button" data-q="瞬間英作文">瞬間英作文</button><button type="button" data-q="単語帳">単語帳</button><button type="button" data-q="英検">英検</button></div>
+  <div class="hits" id="hits" hidden>
+    <p class="hits-head" id="hits-head"></p>
+    <div class="hits-list" id="hits-list"></div>
+    <button type="button" class="hits-clear" id="hits-clear">検索をやめて、全部表示する</button>
+  </div>
+
   <section class="ad-top" aria-label="12月のアドベントカレンダー">
       <!-- ===== ここから：12月のアドベントカレンダーの HTML（2026-12-04） ===== -->
       <div class="ad" id="advent">
@@ -576,20 +592,6 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     </ul>
     <p class="about-msg" data-t="57">いろいろな事情で、英語から離れてしまう時期があっても大丈夫です。今は思うようにできなくても、また始めたくなったとき、いつでも帰ってこられる場所が、90プログラムです。<br>ここは、皆さんの場所。同じように学ぶ仲間が、待っています。</p>
   </section>
-
-  <div class="search">
-    <label for="q" class="note" style="display:block;margin-bottom:4px;font-weight:700">言葉で探す（ひらがなでも大丈夫です）</label>
-    <form class="sbox" id="sform" role="search">
-      <input id="q" type="search" placeholder="例：音声、スタンプ、iPad" autocomplete="off" enterkeyhint="search">
-      <button type="submit" class="sbtn" aria-label="探す"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>探す</button>
-    </form>
-  </div>
-    <div class="qchips" role="group" aria-label="よく調べられることば"><span class="qchips-h">よく調べられる言葉（押すと探します）</span><button type="button" data-q="スタンプ">スタンプ</button><button type="button" data-q="90audio">90audio</button><button type="button" data-q="入れない">入れない</button><button type="button" data-q="セミナー">セミナー</button><button type="button" data-q="日報">日報</button><button type="button" data-q="瞬間英作文">瞬間英作文</button><button type="button" data-q="単語帳">単語帳</button><button type="button" data-q="英検">英検</button></div>
-  <div class="hits" id="hits" hidden>
-    <p class="hits-head" id="hits-head"></p>
-    <div class="hits-list" id="hits-list"></div>
-    <button type="button" class="hits-clear" id="hits-clear">検索をやめて、全部表示する</button>
-  </div>
 
   <div class="stage" role="group" aria-labelledby="stage-h">
     <p class="themes-h" id="stage-h">🧭 いまのあなたに合わせて探す</p>
@@ -3953,6 +3955,20 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <p class="cheer" data-t="2289">落ち着いたら、いつでも戻ってきてくださいね。</p>
       </div>
     </details>
+    <details id="q-notprogress" data-y="すすんでいない すすまない せいちょう のびない みについていない いみある つづけるいみ にしゅうめ きゅうじゅうにち おーでぃお 90おーでぃお やめる やめることをやめる せいちょうつう くるしい" data-k="進んでいない 進まない 成長 伸びない 身についていない 意味ある 続ける意味 2周目 90日 90audio オーディオ やめる やめることをやめる 成長痛 苦しい">
+      <summary data-t="2290">90日続けたけど、あまり進んでいない気がする。これでいいの？</summary>
+      <div class="ans">
+        <p class="lead" data-t="2291">大丈夫です。毎日続けてこられたことが、いちばん大切な土台です。</p>
+        <ul class="ts-points">
+          <li><svg class="ts-ic" aria-hidden="true"><use href="#ts-check"/></svg><span data-t="2292"><b>「続けられた」</b>ことが、大きな一歩<small>進んでいないと感じる時期でも、毎日英語にふれた時間は、ちゃんと積み重なっています</small></span></li>
+          <li><svg class="ts-ic" aria-hidden="true"><use href="#ts-back"/></svg><span data-t="2293"><b>「英語学習をやめることをやめる」</b>気持ちがあれば大丈夫<small>ゆっくりでも、やめなければ前に進んでいます</small></span></li>
+          <li><svg class="ts-ic" aria-hidden="true"><use href="#ts-graph"/></svg><span data-t="2294">分からない・苦しいと感じるのは、<b>「成長痛」</b><small>90audioのDay185「成長には成長痛がともなう」も、聞いてみてください</small></span></li>
+        </ul>
+        <div class="obi-radio"><p data-t="2295"><b>ちなコーチより（Discordの返事から）</b>学習があまり進んでいないと感じる時期でも、毎日続けてこられたことが本当にすばらしいです。続けることが一番大切な土台になりますよ。「英語学習をやめることをやめて」という言葉、その気持ちがあれば大丈夫です。応援しています！</p></div>
+        <a class="btn" href="https://discord.com/channels/1214839485364305960/1452572740547641445/1581143889090449409" target="_top"><svg aria-hidden="true"><use href="#i-link"/></svg>ちなコーチの返事を読む（Discord）</a>
+        <p class="cheer" data-t="2296">「進んでいない」と感じる日も、続けているあなたは、ちゃんと前に進んでいます。</p>
+      </div>
+    </details>
     <details id="q-dayskip" data-y="りょこう しゅっちょう いそがしい ほうこく できない できなかった でい なんにち かぞえかた ずれる ずれた さかのぼ まとめて とんだ ぬけた おーでぃお 90おーでぃお ばんごう あわせる" data-k="旅行 出張 忙しい 報告 できない Day 何日 数え方 ずれる さかのぼ まとめて 抜けた 90audio オーディオ 番号 合わせる">
       <summary data-t="478">旅行などで、何日か報告できなかった。Dayの数はどうするの？</summary>
       <div class="ans">
@@ -5267,11 +5283,13 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['12/12','q','「言葉で探す」を、ページの一番上に移して、大きくしました'],
+    ['12/12','q-notprogress','新しく「90日続けたけど、あまり進んでいない気がする。これでいいの？」を入れました。ちなコーチの言葉も入っています'],
     ['12/9','q-shunkan-sheet','新しく「瞬間英作文のチェックシート（スプレッドシート）は、どこにあるの？」を入れました'],
     ['12/9','q-busy','新しく「仕事や家のことが大変な時期。英語を休んでもいい？」を入れました。ちなコーチの言葉も入っています'],
     ['12/5','q-malaysia','「🌴 ひと休み：ちなコーチのマレーシアの日常」に、12月のきまぐれラジオから6つ足しました。家の中にヤモリ！、スウェーデンのご夫婦との朝のお茶会など🦎☕'],
     ['12/4','q-malaysia','新しく「🌴 ひと休み：ちなコーチのマレーシアの日常」を入れました。きまぐれラジオや楽屋トークで話してくれた、暑さ・学校・お祭り・誕生日パーティーなど、マレーシアの毎日を集めています'],
-    ['12/4','advent','ページの一番上に、12月の「アドベントカレンダー」が登場しました🎄 25日まで毎日1つずつ窓が開いて、ちなコーチのひとことと小さなプレゼントが出てきます'],
+    ['12/4','advent','ページの上の方に、12月の「アドベントカレンダー」が登場しました🎄 25日まで毎日1つずつ窓が開いて、ちなコーチのひとことと小さなプレゼントが出てきます'],
     ['12/3','q-shunkan-many','ちなコーチの週報まとめ（12/3）から、皆さんの変化を「瞬間英作文が口から出てこない」「リーディングはどう進める？」「AI学習」「続かない・時間がとれない」に入れました🌱'],
     ['12/3','q-studyplus','「スタディプラスってなに？」に、新しくできた「やることリスト」の使い方を足しました✅'],
     ['12/3','q-vpn','新しく「LINEの『困ったとき』を押しても、1回で開かない」を入れました。海外で VPN を使っている方は、VPN を切ってから開くと開きやすくなります'],
