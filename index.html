@@ -4622,6 +4622,24 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     </details>
   </section>
 
+  <section id="jibun">
+    <h2>🕊️ 自分と人生を大切に</h2>
+    <p class="note">英語の勉強のやり方や、操作の方法とは少しちがう場所です。<br>迷ったとき、自分の時間を見つめ直したいときに、<br>いつでも読み返せるように、ちなコーチの言葉を残しています。</p>
+    <details id="q-itsuka" data-y="いつか きょう じかん ゆうげん じぶんのため じぶんをたいせつに じんせい いそがしい あとまわし やすむ やすみ ねんまつ つかれ かなしい ちなこーち がくやとーく" data-k="いつか 今日 時間 有限 自分のため 自分を大切に 人生 忙しい 後回し 休む 休み 年末 疲れ 悲しい ちなコーチ 楽屋トーク">
+      <summary>🕯️「いつか」ではなく「今日」を大切に（ちなコーチから）</summary>
+      <div class="ans">
+        <p class="lead">今日のあなたの時間が、<br>自分を大切にする時間になりますように。</p>
+        <div class="obi-radio">
+          <p><b>ちなコーチの「ちなの楽屋トーク」（12/23）より</b>私たちは、つい「いつか」と言ってしまいます。<br>いつか時間ができたら。<br>いつか仕事が落ち着いたら。<br>いつか子どもが大きくなったら。<br>いつか英語が話せるようになったら、<br>あの国に行こう。</p>
+          <p style="margin-top:14px">でも、その「いつか」が来るかどうかは、<br>誰にも分かりません。<br>だからこそ、「いつか」ではなく<br>「今日」を大切にしたい。</p>
+          <p style="margin-top:14px">英語の時間は、まさにその<br>「自分のために使う時間」です。<br>1日5分でも、10分でもいい。<br>その時間は、自分のことを<br>大切にしている時間なんだと思います。</p>
+        </div>
+        <a class="btn" href="https://discord.com/channels/1214839485364305960/1538371130669138060/1585180439352709214" target="_top"><svg aria-hidden="true"><use href="#i-link"/></svg>続きは、こちらからどうぞ（Discord）</a>
+        <p class="cheer">英語の時間は、自分へのプレゼント。<br>疲れた日は、しっかり休んでね。</p>
+      </div>
+    </details>
+  </section>
+
   <p class="empty" id="empty" hidden>見つかりませんでした。下の「それでも解決しないとき」を見てください。</p>
 
   <div class="end">
@@ -4758,6 +4776,7 @@ document.getElementById('pick').addEventListener('click',function(){
   });
   // テーマから探す：ボタンを押すと、そのテーマの項目を一覧（検索結果と同じ箱）に並べる。1つの項目が複数のテーマに入ってよい
   var THEMES=[
+    ['🕊️','自分と人生を大切に',['q-itsuka'],'jibun'],
     ['📱','iPhone の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t14','q-t49','q-studyplus','q-shunkan','q-shunkan-ver','q-t36','q-listening','q-ultlisten'],null,'ios'],
     ['🤖','Android の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t49','q-studyplus','q-t36','q-listening','q-ultlisten'],null,'android'],
     ['🔰','はじめたばかり',['q-t18','q-tools','q-t8','q-t12','q-t13','q-typelist','q-t29','q-master','q-drill','q-studyplus','q-all','q-words','q-t28']],
@@ -5191,7 +5210,7 @@ var DIAL=null;
     root.classList.add('jp-phrase');
   }
   window.__jpPhrase=run;
-  ['q-malaysia'].forEach(function(id){ run(document.getElementById(id)); });
+  ['q-malaysia','q-itsuka'].forEach(function(id){ run(document.getElementById(id)); });
   [].forEach.call(document.querySelectorAll('.ad-top'),run);
 })();
 // ===== ここから：12月のアドベントカレンダーの JS（2026-12-04） =====
@@ -5361,6 +5380,7 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['12/23','q-itsuka','新しく「🕊️ 自分と人生を大切に」の場所を作りました。ちなコーチの12/23の楽屋トークの言葉です'],
     ['12/22','q-shadowfast','新しく「リスニング（シャドーイング）が速すぎて、口が回らない」を入れました。ちなコーチの言葉も入っています'],
     ['12/21','q-offkai1221','新しく「☕ オフ会のあとに、ちなコーチから」を入れました。12/21のきまぐれラジオの言葉と、今日の英語（ripple effect）です'],
     ['12/16','q-forget','新しく「時間をあけてやり直したら、正答率が下がった・忘れている」を入れました。ちなコーチのラジオの言葉も入っています'],
