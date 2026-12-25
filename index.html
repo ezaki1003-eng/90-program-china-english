@@ -190,6 +190,62 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .om-ja{margin-top:6px!important;font-size:18px;font-weight:700}
 .om-msg{margin-top:10px!important;padding-top:10px;border-top:1px dashed #e3b5a8;font-size:17px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.hn-grid button .hn-mk,.om-btn .om-box,.om-card{animation:none!important}}
+/* 2026-12-26 はなまるをワクワクに：ぽんっ・あと3つ・くす玉 */
+.hn{position:relative;border-radius:18px;padding:14px 10px;transition:background .6s,box-shadow .6s}
+.hn-grid button{position:relative;overflow:visible}
+.hn-burst{position:absolute;left:25px;top:50%;width:0;height:0;pointer-events:none}
+.hn-burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;animation:hnPop .7s ease-out forwards}
+@keyframes hnPop{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.hn-bar{display:flex;gap:4px;justify-content:center;margin:12px 0 0}
+.hn-bar span{flex:1;max-width:24px;height:10px;border-radius:6px;background:#f6dbe2;transition:background .4s}
+.hn-bar span.on{background:#e0718f}
+.hn-left{display:none;margin:10px auto 0;width:max-content;padding:6px 18px;border-radius:999px;font-weight:900;font-size:20px;color:#fff;background:#e0718f;box-shadow:0 3px 0 #b44c69}
+.hn.l3 .hn-left,.hn.l2 .hn-left,.hn.l1 .hn-left{display:block;animation:hnLeft 1.2s ease-in-out infinite}
+@keyframes hnLeft{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.hn.l3{background:linear-gradient(160deg,#fff3f7,#ffe1ec);box-shadow:0 0 0 3px #f7b6c8 inset}
+.hn.l2{background:linear-gradient(160deg,#fff4e0,#ffd9e6);box-shadow:0 0 0 3px #f5a06e inset}
+.hn.l2 .hn-left{background:#f0884f;box-shadow:0 3px 0 #c0612e}
+.hn.l1{background:linear-gradient(160deg,#fff9d9,#ffe08a 60%,#ffc2d6);box-shadow:0 0 0 4px #e8b628 inset,0 0 18px #ffd65c}
+.hn.l1 .hn-left{background:#d99a00;box-shadow:0 3px 0 #9c6e00}
+.hn.l1 .hn-bar span.on{background:#e8a800}
+.hn.all{background:linear-gradient(160deg,#fffbe6,#ffe69a);box-shadow:0 0 0 4px #e8b628 inset}
+.hn.all .hn-bar span.on{background:#e8a800}
+.hn-again{display:none;margin:10px auto 0;padding:10px 20px;border-radius:999px;border:0;background:#d99a00;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #9c6e00}
+.hn.all .hn-again{display:block}
+.kd{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9vh;background:rgba(40,20,40,.55);overflow:hidden;cursor:pointer;animation:kdIn .3s ease-out}
+@keyframes kdIn{from{opacity:0}to{opacity:1}}
+.kd-ball{position:relative;z-index:3;width:150px;height:150px;flex:none}
+.kd-ball .kd-h{position:absolute;top:0;width:75px;height:150px;overflow:hidden}
+.kd-ball .kd-h b{position:absolute;top:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b51f 55%,#c98a00);box-shadow:inset 0 -8px 16px rgba(0,0,0,.18)}
+.kd-ball .kd-l{left:0;transform-origin:0 0;animation:kdL .9s .7s cubic-bezier(.4,0,.6,1) forwards}
+.kd-ball .kd-r{right:0;transform-origin:100% 0;animation:kdR .9s .7s cubic-bezier(.4,0,.6,1) forwards}
+.kd-ball .kd-r b{right:0}
+.kd-ball .kd-h b::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.35) 22px 26px)}
+.kd-string{position:absolute;left:50%;top:-9vh;width:3px;height:9vh;background:#a3325a;margin-left:-1.5px}
+@keyframes kdL{to{transform:rotate(-55deg)}}
+@keyframes kdR{to{transform:rotate(55deg)}}
+.kd-ban{position:relative;z-index:2;margin-top:-70px;width:min(88vw,380px);padding:18px 14px 20px;border-radius:6px;background:#fff;border:4px solid #c8322f;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;transform-origin:50% 0;transform:scaleY(0);animation:kdBan .7s 1.1s cubic-bezier(.3,1.4,.5,1) forwards}
+.kd-ban p{margin:0;color:#7a1f1d;font-weight:900;line-height:1.6}
+.kd-ban .kd-y{font-size:22px;color:#c8322f}
+.kd-ban .kd-t{font-size:26px}
+.kd-ban .kd-s{margin-top:8px;font-size:17px;font-weight:700;color:#5d4a40}
+.kd-ban .kd-hm{font-size:46px;line-height:1.1}
+@keyframes kdBan{to{transform:scaleY(1)}}
+.kd-close{position:relative;z-index:2;margin-top:18px;padding:12px 30px;border-radius:999px;border:3px solid #a3325a;background:#fff;color:#a3325a;font:inherit;font-size:18px;font-weight:800;cursor:pointer;opacity:0;animation:kdIn .4s 2s forwards}
+.kd-cf{position:absolute;inset:0;z-index:1;pointer-events:none}
+.kd-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:kdFall linear forwards}
+@keyframes kdFall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.kd-cf i.kd-pa{top:auto;bottom:-10px;animation:kdPa 1.6s cubic-bezier(.2,.8,.4,1) forwards}
+@keyframes kdPa{0%{transform:translate(0,0) rotate(0)}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.kd-cr{position:absolute;z-index:1;bottom:10px;font-size:54px;line-height:1;animation:kdCr .5s .6s ease-out both}
+.kd-cr.l{left:10px}.kd-cr.r{right:10px;transform:scaleX(-1)}
+@keyframes kdCr{0%{opacity:0;translate:0 30px}100%{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){
+  .hn-burst,.kd-cf,.kd-cr{display:none}
+  .hn.l3 .hn-left,.hn.l2 .hn-left,.hn.l1 .hn-left{animation:none}
+  .kd,.kd-ball .kd-h,.kd-ban,.kd-close{animation:none!important}
+  .kd-ball{display:none}.kd-ban{margin-top:12vh;transform:none}.kd-close{opacity:1}
+}
 /* 2026-12-26 90ちゃんのガチャガチャ（着せかえの90ちゃんが出る） */
 .gc-machine{width:140px;margin:10px auto 6px}
 .gc-machine svg{display:block;width:100%;height:auto}
@@ -617,7 +673,10 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <h3>💮 今年のわたしに、はなまる</h3>
         <p class="hn-sub">今年できた、小さなことを押してみてください。<br>あてはまるものに、はなまるが咲きます。<br>12月31日まで、いつでも押せます。</p>
         <div class="hn-grid" id="hn-grid" role="group" aria-label="今年できたこと"></div>
+        <div class="hn-bar" id="hn-bar" aria-hidden="true"></div>
+        <p class="hn-left" id="hn-left" aria-live="polite"></p>
         <p class="hn-count" aria-live="polite"><span id="hn-num">0</span>こ咲きました<br><span id="hn-msg">どれか1つ、押してみてね。</span></p>
+        <button type="button" class="hn-again" id="hn-again">🎊 くす玉を、もう一度見る</button>
       </div>
       <div class="om" id="omikuji" hidden>
         <h3>🎍 新年の英語おみくじ</h3>
@@ -5284,13 +5343,48 @@ var DIAL=null;
   var KEY='hanamaru-'+jst.getFullYear(), on={};
   try{ on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ on={}; }
   var grid=document.getElementById('hn-grid'), num=document.getElementById('hn-num'), msg=document.getElementById('hn-msg');
+  var bar=document.getElementById('hn-bar'), left=document.getElementById('hn-left'), again=document.getElementById('hn-again'), YEAR=jst.getFullYear();
+  for(var bi=0;bi<ITEMS.length;bi++) bar.appendChild(document.createElement('span'));
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(b){ if(calm) return; var w=document.createElement('span'); w.className='hn-burst';
+    var C=['#ff7aa2','#ffd35c','#8fd3ff','#b48cff','#7fe0a8','#ff9f6b'];
+    for(var j=0;j<12;j++){ var d=document.createElement('i'), a=j/12*Math.PI*2, r=34+Math.random()*22;
+      d.style.background=C[j%C.length]; d.style.setProperty('--x',Math.cos(a)*r+'px'); d.style.setProperty('--y',Math.sin(a)*r+'px'); w.appendChild(d); }
+    b.appendChild(w); setTimeout(function(){ w.remove(); },800); }
+  function kusudama(){
+    var old=document.getElementById('kd'); if(old) old.remove();
+    var k=document.createElement('div'); k.className='kd'; k.id='kd'; k.setAttribute('role','dialog'); k.setAttribute('aria-label','全部に、はなまる！');
+    k.innerHTML='<div class="kd-ball" aria-hidden="true"><span class="kd-string"></span><span class="kd-h kd-l"><b></b></span><span class="kd-h kd-r"><b></b></span></div>'+
+      '<div class="kd-ban"><p class="kd-hm" aria-hidden="true">💮</p><p class="kd-y">'+YEAR+'年、あなたは</p><p class="kd-t">本当によく<br>がんばりました！</p><p class="kd-s">12こ全部に、はなまる。<br>来年も、あなたのペースで。</p></div>'+
+      '<button type="button" class="kd-close">とじる</button><div class="kd-cf" aria-hidden="true"></div><span class="kd-cr l" aria-hidden="true">🎉</span><span class="kd-cr r" aria-hidden="true">🎉</span>';
+    var cf=k.querySelector('.kd-cf'), C=['#ff5c8a','#ffd35c','#5cc8ff','#a77bff','#5fd99a','#ff9f4a','#fff'];
+    if(!calm){
+      for(var j=0;j<70;j++){ var d=document.createElement('i'); d.style.left=Math.random()*100+'%'; d.style.background=C[j%C.length];
+        d.style.setProperty('--dx',(Math.random()*120-60)+'px'); d.style.setProperty('--r',(Math.random()*900-450)+'deg');
+        d.style.animationDuration=(2.6+Math.random()*2.4)+'s'; d.style.animationDelay=(0.9+Math.random()*1.4)+'s'; cf.appendChild(d); }
+      [0,1].forEach(function(side){ for(var j=0;j<26;j++){ var d=document.createElement('i'); d.className='kd-pa'; d.style[side?'right':'left']='40px'; d.style.background=C[j%C.length];
+        d.style.setProperty('--dx',(side?-1:1)*(60+Math.random()*220)+'px'); d.style.setProperty('--dy',-(240+Math.random()*360)+'px'); d.style.setProperty('--r',(Math.random()*720)+'deg');
+        d.style.animationDelay=(0.6+Math.random()*0.3)+'s'; cf.appendChild(d); } });
+    }
+    var done=false; function close(){ if(done) return; done=true; k.remove(); document.removeEventListener('keydown',esc); again.focus(); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    k.addEventListener('click',close); document.addEventListener('keydown',esc);
+    document.body.appendChild(k); setTimeout(function(){ var c=k.querySelector('.kd-close'); if(c) c.focus({preventScroll:true}); },50);
+    setTimeout(close,9000);
+  }
+  again.addEventListener('click',kusudama);
   function count(){ var n=0; for(var k in on){ if(on[k]) n++; } num.textContent=n;
+    var rest=ITEMS.length-n; hn.classList.remove('l3','l2','l1','all');
+    if(rest===0) hn.classList.add('all'); else if(rest<=3) hn.classList.add('l'+rest);
+    left.textContent = rest===3 ? 'あと3つ！' : rest===2 ? 'あと2つ！もうすぐ！' : rest===1 ? 'あと1つ！✨' : '';
+    var sp=bar.children, c=0; for(var q=0;q<ITEMS.length;q++){ sp[q].className = (q<n)?'on':''; }
     msg.textContent = n===0 ? 'どれか1つ、押してみてね。' : n<=3 ? '小さな一歩も、ちゃんと一歩です。' : n<=7 ? 'たくさん咲きました。今年のあなた、よくがんばりました。' : n<12 ? 'はなまるが、いっぱい！来年も、あなたのペースで。' : '全部に、はなまる！今年のあなたに、大きな拍手を👏'; }
   ITEMS.forEach(function(t,i){
     var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed',on[i]?'true':'false');
     b.innerHTML='<span class="hn-mk" aria-hidden="true">'+(on[i]?'💮':'')+'</span><span></span>'; b.lastChild.textContent=t;
     b.addEventListener('click',function(){ on[i]=!on[i]; b.setAttribute('aria-pressed',on[i]?'true':'false'); b.firstChild.textContent=on[i]?'💮':'';
-      try{ localStorage.setItem(KEY,JSON.stringify(on)); }catch(e){} count(); });
+      try{ localStorage.setItem(KEY,JSON.stringify(on)); }catch(e){} var before=num.textContent; count();
+      if(on[i]) burst(b); if(on[i] && num.textContent==String(ITEMS.length) && before!==num.textContent) setTimeout(kusudama,350); });
     grid.appendChild(b);
   });
   count();
