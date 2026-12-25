@@ -214,23 +214,31 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .hn.all .hn-again{display:block}
 .kd{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9vh;background:rgba(40,20,40,.55);overflow:hidden;cursor:pointer;animation:kdIn .3s ease-out}
 @keyframes kdIn{from{opacity:0}to{opacity:1}}
-.kd-ball{position:relative;z-index:3;width:150px;height:150px;flex:none}
+.kd-ball{position:relative;z-index:1;width:150px;height:150px;flex:none}
 .kd-ball .kd-h{position:absolute;top:0;width:75px;height:150px;overflow:hidden}
 .kd-ball .kd-h b{position:absolute;top:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b51f 55%,#c98a00);box-shadow:inset 0 -8px 16px rgba(0,0,0,.18)}
-.kd-ball .kd-l{left:0;transform-origin:0 0;animation:kdL .9s .7s cubic-bezier(.4,0,.6,1) forwards}
-.kd-ball .kd-r{right:0;transform-origin:100% 0;animation:kdR .9s .7s cubic-bezier(.4,0,.6,1) forwards}
+.kd-ball .kd-l{left:0;transform-origin:100% 0;animation:kdL .8s .7s cubic-bezier(.3,1.3,.5,1) forwards}
+.kd-ball .kd-r{right:0;transform-origin:0 0;animation:kdR .8s .7s cubic-bezier(.3,1.3,.5,1) forwards}
 .kd-ball .kd-r b{right:0}
 .kd-ball .kd-h b::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.35) 22px 26px)}
 .kd-string{position:absolute;left:50%;top:-9vh;width:3px;height:9vh;background:#a3325a;margin-left:-1.5px}
-@keyframes kdL{to{transform:rotate(-55deg)}}
-@keyframes kdR{to{transform:rotate(55deg)}}
-.kd-ban{position:relative;z-index:2;margin-top:-70px;width:min(88vw,380px);padding:18px 14px 20px;border-radius:6px;background:#fff;border:4px solid #c8322f;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;transform-origin:50% 0;transform:scaleY(0);animation:kdBan .7s 1.1s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes kdL{to{transform:rotate(48deg)}}
+@keyframes kdR{to{transform:rotate(-48deg)}}
+.kd-ban{position:relative;z-index:2;margin-top:34px;width:min(88vw,380px);padding:18px 14px 20px;border-radius:6px;background:#fff;border:4px solid #c8322f;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;transform-origin:50% 0;transform:scaleY(0);animation:kdBan .7s 1.1s cubic-bezier(.3,1.4,.5,1) forwards}
 .kd-ban p{margin:0;color:#7a1f1d;font-weight:900;line-height:1.6}
 .kd-ban .kd-y{font-size:22px;color:#c8322f}
 .kd-ban .kd-t{font-size:26px}
 .kd-ban .kd-s{margin-top:8px;font-size:17px;font-weight:700;color:#5d4a40}
 .kd-ban .kd-hm{font-size:46px;line-height:1.1}
 @keyframes kdBan{to{transform:scaleY(1)}}
+.kd-ball .kd-h i{position:absolute;top:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff3c4,#e9c25a 70%);opacity:0;animation:kdIn .2s .8s forwards}
+.kd-ball .kd-l i{left:10px;clip-path:inset(0 0 0 0)}
+.kd-rb{position:absolute;left:50%;top:60px;width:0;height:0;z-index:-1}
+.kd-rb span{position:absolute;top:0;width:5px;height:0;border-radius:3px;transform-origin:50% 0;animation:kdRb 1.1s .85s ease-out forwards}
+@keyframes kdRb{to{height:var(--h)}}
+.kd-cord{position:absolute;top:-92px;width:3px;height:96px;background:#c8322f}
+.kd-cord.l{left:22%}.kd-cord.r{right:22%}
+.kd-cf i.kd-bo{animation-timing-function:cubic-bezier(.2,.6,.5,1)}
 .kd-close{position:relative;z-index:2;margin-top:18px;padding:12px 30px;border-radius:999px;border:3px solid #a3325a;background:#fff;color:#a3325a;font:inherit;font-size:18px;font-weight:800;cursor:pointer;opacity:0;animation:kdIn .4s 2s forwards}
 .kd-cf{position:absolute;inset:0;z-index:1;pointer-events:none}
 .kd-cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:kdFall linear forwards}
@@ -5354,12 +5362,18 @@ var DIAL=null;
   function kusudama(){
     var old=document.getElementById('kd'); if(old) old.remove();
     var k=document.createElement('div'); k.className='kd'; k.id='kd'; k.setAttribute('role','dialog'); k.setAttribute('aria-label','全部に、はなまる！');
-    k.innerHTML='<div class="kd-ball" aria-hidden="true"><span class="kd-string"></span><span class="kd-h kd-l"><b></b></span><span class="kd-h kd-r"><b></b></span></div>'+
-      '<div class="kd-ban"><p class="kd-hm" aria-hidden="true">💮</p><p class="kd-y">'+YEAR+'年、あなたは</p><p class="kd-t">本当によく<br>がんばりました！</p><p class="kd-s">12こ全部に、はなまる。<br>来年も、あなたのペースで。</p></div>'+
+    k.innerHTML='<div class="kd-ball" aria-hidden="true"><span class="kd-string"></span><span class="kd-h kd-l"><b></b></span><span class="kd-h kd-r"><b></b></span><span class="kd-rb"></span></div>'+
+      '<div class="kd-ban"><span class="kd-cord l"></span><span class="kd-cord r"></span><p class="kd-hm" aria-hidden="true">💮</p><p class="kd-y">'+YEAR+'年、あなたは</p><p class="kd-t">本当によく<br>がんばりました！</p><p class="kd-s">12こ全部に、はなまる。<br>来年も、あなたのペースで。</p></div>'+
       '<button type="button" class="kd-close">とじる</button><div class="kd-cf" aria-hidden="true"></div><span class="kd-cr l" aria-hidden="true">🎉</span><span class="kd-cr r" aria-hidden="true">🎉</span>';
     var cf=k.querySelector('.kd-cf'), C=['#ff5c8a','#ffd35c','#5cc8ff','#a77bff','#5fd99a','#ff9f4a','#fff'];
     if(!calm){
-      for(var j=0;j<70;j++){ var d=document.createElement('i'); d.style.left=Math.random()*100+'%'; d.style.background=C[j%C.length];
+      var rb=k.querySelector('.kd-rb');
+      for(var j=0;j<11;j++){ var r=document.createElement('span'); r.style.left=((j-5)*9-2)+'px'; r.style.background=C[j%C.length];
+        r.style.transform='rotate('+((5-j)*5)+'deg)'; r.style.setProperty('--h',(120+Math.random()*80)+'px'); r.style.animationDelay=(0.8+Math.random()*0.25)+'s'; rb.appendChild(r); }
+      for(var j=0;j<90;j++){ var d=document.createElement('i'); d.className='kd-bo'; d.style.left='calc(50% - 5px)'; d.style.top='calc(9vh + 70px)'; d.style.background=C[j%C.length];
+        d.style.setProperty('--dx',(Math.random()*360-180)+'px'); d.style.setProperty('--r',(Math.random()*900-450)+'deg');
+        d.style.animationDuration=(2.4+Math.random()*2.2)+'s'; d.style.animationDelay=(0.75+Math.random()*0.5)+'s'; cf.appendChild(d); }
+      for(var j=0;j<90;j++){ var d=document.createElement('i'); d.style.left=Math.random()*100+'%'; d.style.background=C[j%C.length];
         d.style.setProperty('--dx',(Math.random()*120-60)+'px'); d.style.setProperty('--r',(Math.random()*900-450)+'deg');
         d.style.animationDuration=(2.6+Math.random()*2.4)+'s'; d.style.animationDelay=(0.9+Math.random()*1.4)+'s'; cf.appendChild(d); }
       [0,1].forEach(function(side){ for(var j=0;j<26;j++){ var d=document.createElement('i'); d.className='kd-pa'; d.style[side?'right':'left']='40px'; d.style.background=C[j%C.length];
