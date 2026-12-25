@@ -163,6 +163,60 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .my-card small{display:block;margin-top:4px;font-size:14px;color:#6b5a40}
 .my-link{display:inline-block;margin-top:6px;font-size:16px;font-weight:700;color:#1f6b4a;text-decoration:underline;text-underline-offset:3px}
 .my-foot{margin:0;font-size:16px;line-height:1.8;color:#2f2a22}
+/* 2026-12-26 年末の「はなまる」と1月の「英語おみくじ」 */
+.hn h3,.om h3{margin:0 0 4px;font-size:22px;color:#a3325a;text-align:center}
+.hn-sub{margin:0 0 12px;text-align:center;font-size:17px;line-height:1.7;color:#5d4a40}
+.hn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hn-grid button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:14px;border:2px solid #f3c4cf;background:#fff;color:#4a3530;font:inherit;font-size:17px;font-weight:700;line-height:1.4;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hn-grid button .hn-mk{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:2px dashed #e7a9b8;font-size:24px;line-height:1}
+.hn-grid button[aria-pressed="true"]{background:#fff0f4;border-color:#e0718f}
+.hn-grid button[aria-pressed="true"] .hn-mk{border:0;animation:hnBloom .55s cubic-bezier(.3,1.6,.5,1)}
+.hn-grid button:focus-visible,.om-btn:focus-visible{outline:3px solid #f08aa8;outline-offset:2px}
+@keyframes hnBloom{0%{transform:scale(.2) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+.hn-count{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid #f5a3bc;text-align:center;font-weight:700;font-size:17px;line-height:1.7;color:#7a3550}
+.hn-count #hn-num{font-size:28px;color:#d23f68}
+.om{text-align:center}
+.om-btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;margin:2px auto 0;padding:14px 26px;border-radius:999px;border:0;background:#c8322f;color:#fff;font:inherit;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #8e1f1d}
+.om-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8e1f1d}
+.om-box{font-size:28px;line-height:1}
+.om-btn.shake .om-box{animation:omShake .6s ease-in-out}
+@keyframes omShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-25deg)}40%{transform:rotate(22deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(10deg)}}
+.om-card{margin:14px auto 0;max-width:420px;padding:16px 14px;border-radius:12px;background:#fffdf6;border:3px double #c8322f;color:#3a2a22;animation:hnBloom .4s ease-out}
+.om-card p{margin:0}
+.om-luck{font-size:34px;font-weight:900;color:#c8322f;letter-spacing:.2em;writing-mode:horizontal-tb}
+.om-en{margin-top:8px!important;font-size:24px;font-weight:800;color:#1f4f8a;font-family:Georgia,serif}
+.om-yomi{font-size:15px;color:#666}
+.om-ja{margin-top:6px!important;font-size:18px;font-weight:700}
+.om-msg{margin-top:10px!important;padding-top:10px;border-top:1px dashed #e3b5a8;font-size:17px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.hn-grid button .hn-mk,.om-btn .om-box,.om-card{animation:none!important}}
+/* 2026-12-26 90ちゃんのガチャガチャ */
+.gc-machine{width:150px;margin:10px auto 6px}
+.gc-machine svg{display:block;width:100%;height:auto}
+.gc-machine .gc-handle{transform-box:fill-box;transform-origin:center}
+.gc-machine.spin svg{animation:gcShake .5s ease-in-out 2}
+.gc-machine.spin .gc-handle{animation:gcTurn .9s ease-in-out}
+@keyframes gcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
+@keyframes gcTurn{to{transform:rotate(360deg)}}
+.gc-turn{display:block;margin:4px auto 10px;padding:12px 26px;border-radius:999px;border:0;background:#e0718f;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a3325a}
+.gc-turn:active{transform:translateY(3px);box-shadow:0 1px 0 #a3325a}
+.gc-turn:disabled{opacity:.7}
+.gc-turn:focus-visible{outline:3px solid #f08aa8;outline-offset:2px}
+.gc-out{min-height:120px;display:flex;align-items:center;justify-content:center}
+.gc-cap{position:relative;width:64px;height:64px;animation:gcDrop 1.1s cubic-bezier(.3,1.4,.5,1)}
+.gc-cap span{position:absolute;left:0;width:64px;height:32px}
+.gc-top{top:0;border-radius:32px 32px 0 0;background:var(--a)}
+.gc-bot{bottom:0;border-radius:0 0 32px 32px;background:var(--b);border:2px solid var(--a);border-top:0;box-sizing:border-box}
+@keyframes gcDrop{0%{transform:translateY(-60px) rotate(-120deg);opacity:0}50%{transform:translateY(0) rotate(0);opacity:1}70%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+.gc-res{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;animation:ncPop .45s cubic-bezier(.3,1.6,.5,1)}
+.gc-res p{margin:0}
+.gc-face{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(150,120,200,.3)}
+.gc-tag{font-size:15px;font-weight:700;color:#a3325a}
+.gc-en{font-size:26px;font-weight:800;color:#1f4f8a;font-family:Georgia,serif}
+.gc-yomi{font-size:15px;color:#666}
+.gc-ja{font-size:18px;font-weight:700;color:#3a2a22}
+.gc-res.gold .nc-bubble{border-color:#f6c945;background:#fffbe8;color:#7a5200}
+.gc-col{margin-top:10px!important;font-size:15px;color:#5d4a40}
+@media (prefers-reduced-motion:reduce){.gc-machine svg,.gc-handle,.gc-cap,.gc-res{animation:none!important}}
 /* ===== ここから：12月のアドベントカレンダー（2026-12-04） ===== */
 .ad{margin-top:6px;padding-top:14px;border-top:2px dashed var(--warm-ink)}
 .ad-top{margin:0 0 16px;padding:14px 12px;border-radius:18px;background:linear-gradient(170deg,#fff6f6 0%,#fffbea 60%,#eefaf3 100%);border:2px solid #f3b9b9}
@@ -539,14 +593,19 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
     <ul class="new-list" id="newlist"></ul>
   </div>
 
-  <section class="ad-top" aria-label="12月のアドベントカレンダー">
-      <!-- ===== ここから：12月のアドベントカレンダーの HTML（2026-12-04） ===== -->
-      <div class="ad" id="advent">
-        <h3>🎄 12月のアドベントカレンダー</h3>
-        <p class="ad-sub">12月1日から25日まで、毎日1つずつ窓が開きます。<br>今日の窓をタップすると、ちなコーチからのひとことと、小さなプレゼントが出てきます🎁<br>ときどき「とくべつな窓」もかくれています✨ 20日からは、クリスマスまでのカウントダウン🎄<br>開けそびれた日の窓も、あとから開けられます。</p>
-        <div class="ad-sheet"><div class="ad-grid" role="group" aria-label="12月のアドベントカレンダー"></div></div>
-        <div class="ad-card" aria-live="polite" hidden></div>
-        <p class="ad-foot">25日まで、毎日ひとつずつ。一緒にクリスマスまで歩いていきましょう⛄</p>
+  <section class="ad-top" id="season-top" aria-label="今年のわたしに、はなまる">
+      <!-- ===== ここから：年末の「はなまる」と、1月からの「英語おみくじ」（2026-12-26） ===== -->
+      <div class="hn" id="hanamaru">
+        <h3>💮 今年のわたしに、はなまる</h3>
+        <p class="hn-sub">今年できた、小さなことを押してみてください。<br>あてはまるものに、はなまるが咲きます。<br>12月31日まで、いつでも押せます。</p>
+        <div class="hn-grid" id="hn-grid" role="group" aria-label="今年できたこと"></div>
+        <p class="hn-count" aria-live="polite"><span id="hn-num">0</span>こ咲きました<br><span id="hn-msg">どれか1つ、押してみてね。</span></p>
+      </div>
+      <div class="om" id="omikuji" hidden>
+        <h3>🎍 新年の英語おみくじ</h3>
+        <p class="hn-sub">おみくじを引くと、今年のあなたへの<br>英語のひとことが出てきます。<br>何回引いても大丈夫です。</p>
+        <button type="button" class="om-btn" id="om-btn"><span class="om-box" aria-hidden="true">🎋</span><span id="om-lbl">おみくじを引く</span></button>
+        <div class="om-card" id="om-card" aria-live="polite" hidden></div>
       </div>
       <!-- ===== ここまで ===== -->
   </section>
@@ -4540,57 +4599,66 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <p data-t="1846">90ちゃんへの返事は、してもしなくても大丈夫です。「ありがとう」と返してもらえたら、90ちゃんはとても喜びます🥰 返事が届くこともありますよ。</p>
         <p class="nc-cheer" data-t="1847">🎓🌸 見かけたら、仲間の一人として、可愛がってあげてくださいね💕</p>
 
-        <div class="nc-game" id="nc-game" data-t="1849">
-          <p class="nc-game-h">💌 90ちゃんからのお手紙</p>
-          <p class="nc-game-sub">お手紙を、そっと触ってみてね。90ちゃんから、一言が届きます🎓💛</p>
-          <div class="nc-eggs" id="nc-eggs"></div>
-          <p class="nc-bubble" id="nc-bubble" aria-live="polite">どのお手紙にしようかな？💌✨</p>
-          <button type="button" class="nc-again" id="nc-again" hidden>💌 もう一回、お手紙を並べる</button>
+        <div class="nc-game" id="nc-game">
+          <p class="nc-game-h">🎓 90ちゃんのガチャガチャ</p>
+          <p class="nc-game-sub">ハンドルを回すと、カプセルがころん。<br>90ちゃんのひとことや、短い英語が出てきます。</p>
+          <div class="gc-machine" id="gc-machine" aria-hidden="true"><svg viewBox="0 0 160 190"><circle cx="80" cy="66" r="58" fill="#e9f6ff" stroke="#8cc4ef" stroke-width="4"/><g><circle cx="52" cy="80" r="14" fill="#ff9fb2"/><circle cx="82" cy="92" r="14" fill="#ffd27a"/><circle cx="110" cy="78" r="14" fill="#8fd8b5"/><circle cx="66" cy="54" r="14" fill="#c9b6ff"/><circle cx="98" cy="50" r="14" fill="#8cc4ef"/><circle cx="58" cy="104" r="13" fill="#ffd27a"/><circle cx="104" cy="104" r="13" fill="#ff9fb2"/></g><path d="M44 40 q10-16 28-20" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="22" y="116" width="116" height="66" rx="12" fill="#f5a3bc"/><rect x="58" y="160" width="44" height="20" rx="6" fill="#7a3550"/><g class="gc-handle"><circle cx="80" cy="138" r="15" fill="#fff" stroke="#7a3550" stroke-width="3"/><rect x="77" y="125" width="6" height="26" rx="3" fill="#7a3550"/></g></svg></div>
+          <button type="button" class="gc-turn" id="gc-turn">ハンドルを回す</button>
+          <div class="gc-out" id="gc-out" aria-live="polite"><p class="nc-bubble">どんなカプセルが出るかな？✨</p></div>
+          <p class="gc-col">集めたカプセル：<b id="gc-num">0</b> / <span id="gc-all">0</span>しゅるい</p>
         </div>
         <script>
         (function(){
-          var box=document.getElementById('nc-eggs'); if(!box||box.dataset.ready) return; box.dataset.ready='1';
-          var bubble=document.getElementById('nc-bubble'), again=document.getElementById('nc-again');
-          var WORDS=[
-            'やっほー！今日もここに来てくれて、ありがとう🎓💛',
-            '一歩ずつで大丈夫。90ちゃんは、いつも応援してるよ📣',
-            'ちょっと疲れた日は、深呼吸してね。すーっ、ふーっ🍃',
-            '昨日より、ちょっとだけ前に進んでるよ✨',
-            'がんばってるあなたに、90ちゃんの拍手！ぱちぱちぱち👏',
-            'お休みした日があっても大丈夫。また会えて嬉しいな🌷',
-            '今日のあなたに、花まる💮あげちゃう！',
-            'できたこと、一つ思い出してみて。それ、すごいことだよ🌟',
-            '温かい飲み物でも飲んで、一緒にひと休みしよ☕',
-            'あなたのペースが、一番いいペースだよ🐾',
-            'るんるん♪ 今日もいい日になりますように🍀',
-            '嬉しいことがあったら、90ちゃんにも教えてね🎉',
-            '寒い日は、あったかくしてね。90ちゃんは、もこもこの毛でぬくぬく中☁️',
-            '続けてるって、それだけで素敵なことだよ💐',
-            'にっこり笑うと、英語の声もやさしくなるよ☺️',
-            '90ちゃん、あなたのことが大好き！💕'
+          var turn=document.getElementById('gc-turn'); if(!turn||turn.dataset.ready) return; turn.dataset.ready='1';
+          var out=document.getElementById('gc-out'), mach=document.getElementById('gc-machine'), numEl=document.getElementById('gc-num');
+          var FACE=(document.querySelector('#q-90chan .nc-face-img')||{}).src||'';
+          var ITEMS=[
+            ['w','やっほー！今日もここに来てくれて、ありがとう🎓💛'],
+            ['w','一歩ずつで大丈夫。90ちゃんは、いつも応援してるよ📣'],
+            ['w','ちょっと疲れた日は、深呼吸してね。すーっ、ふーっ🍃'],
+            ['w','昨日より、ちょっとだけ前に進んでるよ✨'],
+            ['w','がんばってるあなたに、90ちゃんの拍手！ぱちぱちぱち👏'],
+            ['w','お休みした日があっても大丈夫。また会えて嬉しいな🌷'],
+            ['w','できたこと、一つ思い出してみて。それ、すごいことだよ🌟'],
+            ['w','温かい飲み物でも飲んで、一緒にひと休みしよ☕'],
+            ['w','あなたのペースが、一番いいペースだよ🐾'],
+            ['w','嬉しいことがあったら、90ちゃんにも教えてね🎉'],
+            ['w','続けてるって、それだけで素敵なことだよ💐'],
+            ['w','90ちゃん、あなたのことが大好き！💕'],
+            ['e','Good job!','グッ・ジョブ','よくできました！'],
+            ['e','Nice try!','ナイス・トライ','いいチャレンジだったね！'],
+            ['e','Keep it up!','キープ・イット・アップ','その調子！'],
+            ['e','Take a break.','テイク・ア・ブレイク','ひと休みしよう。'],
+            ['e','See you tomorrow!','シー・ユー・トゥモロー','また明日ね！'],
+            ['e','Have a nice day!','ハブ・ア・ナイス・デイ','よい1日を！'],
+            ['e','You made it!','ユー・メイド・イット','やったね！（できたね）'],
+            ['e',"I'm proud of you.",'アイム・プラウド・オブ・ユー','あなたのこと、誇りに思うよ。'],
+            ['g','金のカプセル！めったに出ない、大当たりだよ✨ 今日のあなたに、90ちゃんから金のはなまる💮']
           ];
-          var EGG='<svg viewBox="0 0 72 60" aria-hidden="true"><rect x="4" y="10" width="64" height="44" rx="6" fill="#fff" stroke="#f5a3bc" stroke-width="2.5"/><path d="M6 14 L36 36 L66 14" fill="none" stroke="#f5a3bc" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 30 c-3-4-9-2-8 3 c1 4 8 8 8 8 s7-4 8-8 c1-5-5-7-8-3z" fill="#ff8aa0"/></svg>';
-          var FACE=(document.querySelector('#q-90chan .nc-face-img')||{}).src||''; var CHICK='<img class="nc-mini" alt="" src="'+FACE+'">';
-          var N=6, left=[], opened=0;
-          function pick(){ if(!left.length){ left=WORDS.slice(); } var i=Math.floor(Math.random()*left.length); return left.splice(i,1)[0]; }
-          function build(){
-            box.innerHTML=''; opened=0; again.hidden=true; bubble.textContent='どのお手紙にしようかな？💌✨';
-            for(var k=0;k<N;k++){
-              var b=document.createElement('button'); b.type='button'; b.className='nc-egg'; b.setAttribute('aria-label','お手紙 '+(k+1)+'こめ');
-              b.innerHTML=EGG;
-              b.addEventListener('click',function(){
-                var me=this; if(me.classList.contains('open')){ bubble.textContent=pick(); bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); return; }
-                me.classList.add('wiggle');
-                setTimeout(function(){ me.classList.remove('wiggle'); me.classList.add('open'); me.innerHTML=CHICK; me.setAttribute('aria-label','90ちゃん（もう一度触ると、別の一言）');
-                  bubble.textContent=pick(); bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
-                  opened++; if(opened===N){ again.hidden=false; setTimeout(function(){ bubble.textContent='全部読んでくれて、ありがとう！また来てね🎓💛'; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); },1800); }
-                },380);
-              });
-              box.appendChild(b);
-            }
-          }
-          again.addEventListener('click',build);
-          build();
+          var COLORS=[['#ff9fb2','#fff'],['#ffd27a','#fff'],['#8fd8b5','#fff'],['#c9b6ff','#fff'],['#8cc4ef','#fff']];
+          var KEY='nc-gacha', got={};
+          try{ got=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ got={}; }
+          document.getElementById('gc-all').textContent=ITEMS.length;
+          function cnt(){ var n=0; for(var k in got){ if(got[k]) n++; } numEl.textContent=n; }
+          cnt();
+          function draw(){ if(Math.random()<0.06) return ITEMS.length-1; return Math.floor(Math.random()*(ITEMS.length-1)); }
+          turn.addEventListener('click',function(){
+            turn.disabled=true; mach.classList.remove('spin'); void mach.offsetWidth; mach.classList.add('spin');
+            var i=draw(), it=ITEMS[i], c=it[0]==='g'?['#f6c945','#fff3c4']:COLORS[Math.floor(Math.random()*COLORS.length)];
+            out.innerHTML='<div class="gc-cap" style="--a:'+c[0]+';--b:'+c[1]+'"><span class="gc-top"></span><span class="gc-bot"></span></div>';
+            setTimeout(function(){
+              out.innerHTML='';
+              var box=document.createElement('div'); box.className='gc-res'+(it[0]==='g'?' gold':'');
+              if(it[0]==='e'){
+                box.innerHTML='<p class="gc-tag">今日の英語</p><p class="gc-en"></p><p class="gc-yomi"></p><p class="gc-ja"></p>';
+                var ps=box.querySelectorAll('p'); ps[1].textContent=it[1]; ps[2].textContent='（'+it[2]+'）'; ps[3].textContent=it[3];
+              } else {
+                box.innerHTML='<img class="gc-face" alt="" src="'+FACE+'"><p class="nc-bubble pop"></p>'; box.querySelector('p').textContent=it[1];
+              }
+              out.appendChild(box); got[i]=1; try{ localStorage.setItem(KEY,JSON.stringify(got)); }catch(e){} cnt();
+              turn.disabled=false; turn.textContent='もう一回、回す';
+            },1100);
+          });
         })();
         </script>
       </div>
@@ -5167,6 +5235,56 @@ var DIAL=null;
 
 
 <script>
+// ===== 年末の「はなまる」（12月）と「新年の英語おみくじ」（1月から）（2026-12-26） =====
+(function(){
+  var hn=document.getElementById('hanamaru'), om=document.getElementById('omikuji'), top=document.getElementById('season-top');
+  if(!hn||!om) return;
+  var now=new Date(), showOm=(now.getMonth()!==11)||location.hash==='#omikuji';
+  if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年の英語おみくじ'); }
+  // --- はなまる ---
+  var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','瞬間英作文を、声に出した','日報を書いた','お休みしても、また戻ってきた','わからないことを、質問した','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
+  var KEY='hanamaru-'+now.getFullYear(), on={};
+  try{ on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ on={}; }
+  var grid=document.getElementById('hn-grid'), num=document.getElementById('hn-num'), msg=document.getElementById('hn-msg');
+  function count(){ var n=0; for(var k in on){ if(on[k]) n++; } num.textContent=n;
+    msg.textContent = n===0 ? 'どれか1つ、押してみてね。' : n<=3 ? '小さな一歩も、ちゃんと一歩です。' : n<=7 ? 'たくさん咲きました。今年のあなた、よくがんばりました。' : n<12 ? 'はなまるが、いっぱい！来年も、あなたのペースで。' : '全部に、はなまる！今年のあなたに、大きな拍手を👏'; }
+  ITEMS.forEach(function(t,i){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-pressed',on[i]?'true':'false');
+    b.innerHTML='<span class="hn-mk" aria-hidden="true">'+(on[i]?'💮':'')+'</span><span></span>'; b.lastChild.textContent=t;
+    b.addEventListener('click',function(){ on[i]=!on[i]; b.setAttribute('aria-pressed',on[i]?'true':'false'); b.firstChild.textContent=on[i]?'💮':'';
+      try{ localStorage.setItem(KEY,JSON.stringify(on)); }catch(e){} count(); });
+    grid.appendChild(b);
+  });
+  count();
+  // --- 英語おみくじ ---
+  var LUCK=['大吉','大吉','中吉','中吉','小吉','吉','末吉'];
+  var WORDS=[
+    ['Step by step.','ステップ・バイ・ステップ','一歩ずつ。','あせらなくて大丈夫。今年も一歩ずつ進もうね。'],
+    ['Keep going!','キープ・ゴーイング','その調子で、続けよう！','去年の続きを、今年も少しずつ。'],
+    ['You can do it.','ユー・キャン・ドゥー・イット','あなたなら、できる。','できるかな、と思ったら、この言葉を思い出してね。'],
+    ['Every day counts.','エブリデイ・カウンツ','毎日が、大切。','5分だけの日も、ちゃんと数に入っています。'],
+    ['Practice makes perfect.','プラクティス・メイクス・パーフェクト','練習が、上手を作る。','くり返した分だけ、口が覚えてくれます。'],
+    ['Take it easy.','テイク・イット・イージー','気楽にいこう。','がんばりすぎず、長く楽しく続けよう。'],
+    ['One day at a time.','ワン・デイ・アット・ア・タイム','1日ずつ。','先のことより、まずは今日の1つ。'],
+    ['Believe in yourself.','ビリーブ・イン・ユアセルフ','自分を、信じて。','ここまで続けてきたあなたなら、大丈夫。'],
+    ['Better late than never.','ベター・レイト・ザン・ネバー','やらないより、遅れてでもやる方がいい。','お休みしても、また始めればいいんです。'],
+    ['Happy New Year!','ハッピー・ニュー・イヤー','あけまして、おめでとう！','今年も、英語と一緒に楽しくいこうね。']
+  ];
+  var btn=document.getElementById('om-btn'), card=document.getElementById('om-card'), last=-1;
+  btn.addEventListener('click',function(){
+    btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); btn.disabled=true;
+    setTimeout(function(){
+      var i; do{ i=Math.floor(Math.random()*WORDS.length); }while(i===last && WORDS.length>1); last=i;
+      var w=WORDS[i], l=LUCK[Math.floor(Math.random()*LUCK.length)];
+      card.innerHTML='<p class="om-luck"></p><p class="om-en"></p><p class="om-yomi"></p><p class="om-ja"></p><p class="om-msg"></p>';
+      var ps=card.querySelectorAll('p'); ps[0].textContent=l; ps[1].textContent=w[0]; ps[2].textContent='（'+w[1]+'）'; ps[3].textContent=w[2]; ps[4].textContent=w[3];
+      card.hidden=false; card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+      btn.disabled=false; document.getElementById('om-lbl').textContent='もう一回、引く';
+    },650);
+  });
+})();
+</script>
+<script>
 // スマホで言葉の途中で行が切れないように（12/5 よしみさん）：文節の切れ目にだけ <wbr> を入れて、keep-all で折り返す
 (function(){
   var H=/[ぁ-ゟ]/, P=/[、。！？!?…）」』】〉》♪〜]/;
@@ -5380,6 +5498,8 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['12/26','season-top','ページの上の方に「💮 今年のわたしに、はなまる」が入りました。1月からは「新年の英語おみくじ」に替わります'],
+    ['12/26','q-90chan','「90ちゃんのお手紙」が「90ちゃんのガチャガチャ」に替わりました'],
     ['12/23','q-itsuka','新しく「🕊️ 自分と人生を大切に」の場所を作りました。ちなコーチの12/23の楽屋トークの言葉です'],
     ['12/22','q-shadowfast','新しく「リスニング（シャドーイング）が速すぎて、口が回らない」を入れました。ちなコーチの言葉も入っています'],
     ['12/21','q-offkai1221','新しく「☕ オフ会のあとに、ちなコーチから」を入れました。12/21のきまぐれラジオの言葉と、今日の英語（ripple effect）です'],
