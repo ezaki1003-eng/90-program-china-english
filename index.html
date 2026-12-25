@@ -5280,7 +5280,7 @@ var DIAL=null;
   var showOm=OMIKUJI&&((jst.getMonth()!==11)||preview);
   if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年の英語おみくじ'); }
   // --- はなまる ---
-  var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','瞬間英作文を、声に出した','日報を書いた','お休みしても、また戻ってきた','わからないことを、質問した','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
+  var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','英語を、声に出してみた','日報を書いた','自分のペースで、ここまで来た','新しい英語の言葉に、出会えた','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
   var KEY='hanamaru-'+jst.getFullYear(), on={};
   try{ on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ on={}; }
   var grid=document.getElementById('hn-grid'), num=document.getElementById('hn-num'), msg=document.getElementById('hn-msg');
