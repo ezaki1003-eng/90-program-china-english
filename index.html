@@ -236,9 +236,9 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .kd-ban .kd-hm{font-size:46px;line-height:1.1}
 @keyframes kdBan{to{transform:scaleY(1)}}
 .kd-ready{cursor:default;background:rgba(40,20,40,.8)}
-.kd-ready .kd-ball{width:150px;height:150px;margin-top:40px;animation:kdSway 2.4s ease-in-out infinite;transform-origin:50% -40px}
-.kd-ready .kd-ball .kd-h{width:75px;height:150px;animation:none!important}
-.kd-ready .kd-ball .kd-h b{width:150px;height:150px}
+.kd-ready .kd-ball{animation:kdSway 2.4s ease-in-out infinite;transform-origin:50% -40px}
+.kd-ready .kd-ball .kd-h{animation:none!important}
+.kd-cnt-fx{position:fixed!important;z-index:99999}
 @keyframes kdSway{0%,100%{rotate:-4deg}50%{rotate:4deg}}
 .kd-rdy-t{margin:22px 0 0;color:#fff;font-family:'KdMaru',sans-serif;font-weight:700;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
 .kd-go{margin-top:16px;padding:16px 30px;border-radius:999px;border:0;background:linear-gradient(180deg,#ff7aa2,#e0567f);color:#fff;font:inherit;font-size:22px;font-weight:900;box-shadow:0 5px 0 #a3325a;cursor:pointer;animation:kdGoP 1.2s ease-in-out infinite}
@@ -251,6 +251,7 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 @keyframes kdCnt{0%{scale:2.2;opacity:0}25%{scale:1;opacity:1}80%{scale:.9;opacity:1}100%{scale:.7;opacity:0}}
 .kd-ready.counting .kd-go,.kd-ready.counting .kd-rsnd,.kd-ready.counting .kd-close0,.kd-ready.counting .kd-rdy-t{visibility:hidden}
 .kd-ready.counting .kd-ball{animation:kdShake .2s linear infinite}
+.kd-ready .kd-rdy-t{margin-top:40px}
 @keyframes kdShake{0%,100%{rotate:-2deg}50%{rotate:2deg}}
 .kd-omd{position:absolute;z-index:6;left:0;right:0;top:min(150px,22vh);margin:0;text-align:center;font-family:'KdMaru',sans-serif;font-weight:700;font-size:44px;color:#e0567f;text-shadow:0 0 6px #fff,0 3px 0 #fff,0 4px 10px rgba(160,40,80,.35);opacity:0;animation:kdOmd 1.8s .7s ease-out forwards;pointer-events:none}
 @keyframes kdOmd{0%{opacity:0;scale:.3}18%{opacity:1;scale:1.15}30%{scale:1}75%{opacity:1;scale:1}100%{opacity:0;scale:1.05}}
@@ -5447,6 +5448,11 @@ var DIAL=null;
     }
     // 画面のクラッカー（音なしでも見える）：左右からはじけて紙テープが飛ぶ
     var popT=[];
+    // 割れた瞬間、紙ふぶきが画面いっぱいに広がる
+    if(!calm) popT.push(setTimeout(function(){ if(!document.getElementById('kd')) return; var W=Math.max(innerWidth,innerHeight);
+      for(var q=0;q<110;q++){ var d=document.createElement('i'); d.className='kd-st'; d.style.left='calc(50% - 3px)'; d.style.top='calc(max(12px,3vh) + 55px)'; d.style.background=C[q%C.length];
+        var a=Math.random()*Math.PI*2, R=W*(.25+Math.random()*.45); d.style.setProperty('--dx',Math.cos(a)*R+'px'); d.style.setProperty('--dy',(Math.sin(a)*R*.8+60)+'px'); d.style.setProperty('--r',(Math.random()*720-360)+'deg');
+        d.style.animationDelay=(Math.random()*.1)+'s'; d.addEventListener('animationend',function(){ this.remove(); }); cf.appendChild(d); } },700));
     KD_POPS.forEach(function(x){ popT.push(setTimeout(function(){ if(!document.getElementById('kd')) return;
       var side=x[1], em=document.createElement('span'); em.className='kd-popper '+(side?'r':'l'); em.textContent='🎉'; em.setAttribute('aria-hidden','true'); k.appendChild(em);
       if(!calm){ for(var q=0;q<22;q++){ var d=document.createElement('i'); d.className='kd-st'; d.style[side?'right':'left']='34px'; d.style.top='58%'; d.style.background=C[q%C.length];
@@ -5477,7 +5483,14 @@ var DIAL=null;
   // ページを開くたびに、必ず音なしから始める（前に選んだことは覚えない）
   try{ localStorage.removeItem(SKEY); }catch(e){}
   function sndLabel(){ sndBtn.setAttribute('aria-pressed',sndOn?'true':'false'); sndBtn.textContent = sndOn ? '🔊 音が出ます（押すと音なし）' : '🔇 いまは音なし（押すと音が出ます）'; }
-  function wake(){ if(!sndOn) return null; try{ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; actx=new AC(); } if(actx.state==='suspended') actx.resume(); }catch(e){ return null; } return actx; }
+  function wake(){ if(!sndOn) return null; try{ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; actx=new AC(); } if(actx.state==='suspended') actx.resume(); }catch(e){ return null; } loadSfx(actx); return actx; }
+  // 録音の音（CC0・出どころは sounds/README.md）。音ありにした人だけ、そのとき読みこむ
+  var SFX={cheer:'sounds/kd-cheer.mp3',clap:'sounds/kd-clap.mp3',pop:'sounds/kd-popper.mp3',fan:'sounds/kd-fanfare.mp3'}, sfxBuf={}, sfxLoading=false;
+  function loadSfx(c){ if(!c||sfxLoading) return; sfxLoading=true; Object.keys(SFX).forEach(function(k){ if(sfxBuf[k]) return;
+    fetch(SFX[k]).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(a){ return new Promise(function(res,rej){ c.decodeAudioData(a,res,rej); }); })
+      .then(function(b){ sfxBuf[k]=b; }).catch(function(){ sfxLoading=false; }); }); }
+  function playBuf(c,out,k,t,v,pan,rate){ var b=sfxBuf[k]; if(!b) return null; var s=c.createBufferSource(), g=c.createGain(); s.buffer=b; if(rate) s.playbackRate.value=rate; g.gain.value=v; s.connect(g);
+    if(pan&&c.createStereoPanner){ var p=c.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(out); } else g.connect(out); s.start(t); return g; }
   sndBtn.addEventListener('click',function(){ sndOn=!sndOn; sndLabel(); if(sndOn){ var c=wake(); if(c){ var m=c.createGain(); m.gain.value=.5; m.connect(c.destination); pon(c,m,c.currentTime+.02,.6); } } });
   sndLabel();
   function noiseBuf(c){ if(c.__nb) return c.__nb; var n=c.createBuffer(1,c.sampleRate*0.5,c.sampleRate), d=n.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; c.__nb=n; return n; }
@@ -5543,20 +5556,28 @@ var DIAL=null;
     mar:{name:'マリンバ風', inst:noteMarimba, vol:.45, notes:[[0,72,.2],[.2,74,.2],[.4,77,.2],[.6,81,.4],[1,79,.2],[1.2,77,.2],[1.4,79,.4],[1.8,72,.2],[2,77,.2],[2.2,81,.2],[2.4,84,.4],[2.8,82,.2],[3,81,.2],[3.2,79,.2],[3.4,77,.9],[3.4,65,.9],[3.4,69,.9],[3.4,72,.9]]}
   };
   // クラッカーの時間（秒）と、左(0)・右(1)
-  var KD_POPS=[[4.35,0],[4.6,1],[4.95,0],[5.2,1]];
+  var KD_POPS=[[.72,0],[.9,1],[1.12,0],[1.32,1],[4.12,0],[4.3,1]];
   // 「わーっ」の歓声あり（12/26 よしみさん）
   var CHEER=true;
-  // 曲はマリンバ風（12/26 よしみさん）
-  var SONG='mar';
+  // 録音が読めないときの曲（ファンファーレ風・12/26 よしみさん）
+  var SONG='fan';
   function playSong(c,out,t,key){ var S=SONGS[key]; if(!S) return; var g=c.createGain(); g.gain.value=S.vol; g.connect(out); g.connect(verb(c,out)); S.notes.forEach(function(n){ S.inst(c,g,t+n[0],n[1],n[2],.5); }); }
-  function playKusudama(){ var c=wake(); if(!c) return null; var m=c.createGain(); m.gain.value=.55; m.connect(c.destination); var t0=c.currentTime+.05;
-    popBall(c,m,t0+.7); pon(c,m,t0+2.77,1); don(c,m,t0+4.06);
-    // ドンッ → うわーっ＋クラッカー → 拍手と指笛 → 曲が残って静かに終わる
-    if(CHEER) cheer(c,m,t0+4.3,2.4,.42);
-    KD_POPS.forEach(function(x){ popper(c,m,t0+x[0],.45,x[1]?.7:-.7); });
-    applause(c,m,t0+5.3,4.4,.5);
-    if(CHEER){ whistle(c,m,t0+5.9,.07,-.4); whistle(c,m,t0+7.2,.06,.5); }
-    playSong(c,m,t0+5.4,SONG);
+  function playKusudama(){ var c=wake(); if(!c) return null; var m=c.createGain(); m.gain.value=.42; m.connect(c.destination); var t0=c.currentTime+.05;
+    var rec=!!(sfxBuf.cheer&&sfxBuf.fan&&sfxBuf.pop);
+    // 3・2・1 → パカッ（0.7秒）→ すぐパーン、パーン → 歓声とファンファーレ → ドンッ（音楽を少し下げる）→ 拍手
+    popBall(c,m,t0+.7);
+    KD_POPS.forEach(function(x){ if(!playBuf(c,m,'pop',t0+x[0],.5,x[1]?.6:-.6,.94+Math.random()*.12)) popper(c,m,t0+x[0],.35,x[1]?.7:-.7); });
+    pon(c,m,t0+2.77,.8);
+    var dg=c.createGain(); dg.gain.value=.7; dg.connect(m); don(c,dg,t0+4.06);
+    if(rec){
+      playBuf(c,m,'cheer',t0+.8,.75);
+      var fg=playBuf(c,m,'fan',t0+.85,.55); if(fg){ fg.gain.setValueAtTime(.55,t0+3.9); fg.gain.linearRampToValueAtTime(.25,t0+4.02); fg.gain.linearRampToValueAtTime(.55,t0+4.7); }
+      playBuf(c,m,'clap',t0+5.3,.5);
+    } else {
+      if(CHEER) cheer(c,m,t0+.9,2.4,.4);
+      applause(c,m,t0+1.3,6,.45);
+      playSong(c,m,t0+.95,SONG);
+    }
     return m; }
   // くす玉の始まり：閉じたくす玉と「割る」ボタン → 3・2・1 → パカッ
   function tick(c,out,t,hi){ var o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=hi?1046:784;
@@ -5577,7 +5598,8 @@ var DIAL=null;
       var c=wake(), m=null; if(c){ m=c.createGain(); m.gain.value=.55; m.connect(c.destination); }
       r.classList.add('counting'); var cnt=r.querySelector('.kd-cnt');
       ['3','2','1'].forEach(function(n,ix){ tms.push(setTimeout(function(){ cnt.textContent=n; cnt.classList.remove('pop'); void cnt.offsetWidth; cnt.classList.add('pop'); if(c) tick(c,m,c.currentTime+.01,false); }, ix*800)); });
-      tms.push(setTimeout(function(){ if(done) return; done=true; document.removeEventListener('keydown',esc); kusudamaGo(); }, 2400));
+      tms.push(setTimeout(function(){ if(done) return; done=true; document.removeEventListener('keydown',esc);
+        cnt.classList.add('kd-cnt-fx'); document.body.appendChild(cnt); setTimeout(function(){ cnt.remove(); },900); kusudamaGo(); }, 1700));
     });
     document.body.appendChild(r); setTimeout(function(){ var g=r.querySelector('.kd-go'); if(g) g.focus({preventScroll:true}); },50);
   }
