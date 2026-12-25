@@ -216,7 +216,6 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .hn.all .hn-again{display:block}
 .hn-snd{display:block;margin:10px auto 0;padding:8px 16px;border-radius:999px;border:2px solid #e7a9b8;background:#fff;color:#7a3550;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .hn-snd[aria-pressed="true"]{background:#fff0f4;border-color:#e0718f}
-.hn-test{margin:12px 0 0;padding:10px;border:2px dashed #b9a3e3;border-radius:12px;background:#faf7ff;text-align:center}.hn-test p{margin:0 0 6px;font-size:14px;font-weight:700;color:#5b4a8a}.hn-test button{display:block;width:100%;margin:6px 0 0;padding:8px;border-radius:10px;border:2px solid #b9a3e3;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#4a3a7a;cursor:pointer}
 .kd{position:fixed;inset:0;z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:max(12px,3vh);background:rgba(40,20,40,.55);overflow:hidden;cursor:pointer;animation:kdIn .3s ease-out}
 @keyframes kdIn{from{opacity:0}to{opacity:1}}
 .kd-ball{position:relative;z-index:1;width:110px;height:110px;flex:none}
@@ -5545,12 +5544,10 @@ var DIAL=null;
   };
   // クラッカーの時間（秒）と、左(0)・右(1)
   var KD_POPS=[[4.35,0],[4.6,1],[4.95,0],[5.2,1]];
-  // 「わーっ」を入れるか（よしみさんが選んだら、ここを替える）
+  // 「わーっ」の歓声あり（12/26 よしみさん）
   var CHEER=true;
-  try{ var _dc=localStorage.getItem('kd-cheer-test'); if(_dc&&!/english-90days\.vercel\.app$/.test(location.hostname)) CHEER=(_dc==='on'); }catch(e){}
-  // 本番で使う曲（よしみさんが選んだら、ここを替える）
-  var SONG='box';
-  try{ var _ds=localStorage.getItem('kd-song-test'); if(_ds&&SONGS[_ds]&&!/english-90days\.vercel\.app$/.test(location.hostname)) SONG=_ds; }catch(e){}
+  // 曲はマリンバ風（12/26 よしみさん）
+  var SONG='mar';
   function playSong(c,out,t,key){ var S=SONGS[key]; if(!S) return; var g=c.createGain(); g.gain.value=S.vol; g.connect(out); g.connect(verb(c,out)); S.notes.forEach(function(n){ S.inst(c,g,t+n[0],n[1],n[2],.5); }); }
   function playKusudama(){ var c=wake(); if(!c) return null; var m=c.createGain(); m.gain.value=.55; m.connect(c.destination); var t0=c.currentTime+.05;
     popBall(c,m,t0+.7); pon(c,m,t0+2.77,1); don(c,m,t0+4.06);
@@ -5561,22 +5558,6 @@ var DIAL=null;
     if(CHEER){ whistle(c,m,t0+5.9,.07,-.4); whistle(c,m,t0+7.2,.06,.5); }
     playSong(c,m,t0+5.4,SONG);
     return m; }
-  // 下書きだけ：曲の聞きくらべ（本番のアドレスでは出ない）
-  if(!/english-90days\.vercel\.app$/.test(location.hostname)){
-    var tb=document.createElement('div'); tb.className='hn-test'; tb.innerHTML='<p>🎵 下書きだけ：曲の聞きくらべ（押すとすぐ鳴ります）</p>';
-    Object.keys(SONGS).forEach(function(k){ var bt=document.createElement('button'); bt.type='button'; bt.textContent='▶ '+SONGS[k].name+(k===SONG?'（くす玉で使用中）':'');
-      bt.addEventListener('click',function(){ var AC=window.AudioContext||window.webkitAudioContext; if(!actx) actx=new AC(); if(actx.state==='suspended') actx.resume();
-        var m=actx.createGain(); m.gain.value=.55; m.connect(actx.destination); playSong(actx,m,actx.currentTime+.05,k);
-        try{ localStorage.setItem('kd-song-test',k); }catch(e){} SONG=k; [].forEach.call(tb.querySelectorAll('button'),function(x,ix){ var kk=Object.keys(SONGS)[ix]; x.textContent='▶ '+SONGS[kk].name+(kk===SONG?'（くす玉で使用中）':''); }); });
-      tb.appendChild(bt); });
-    var ab=document.createElement('button'); ab.type='button'; ab.textContent='👏 拍手だけ聞く'; ab.addEventListener('click',function(){ var AC=window.AudioContext||window.webkitAudioContext; if(!actx) actx=new AC(); if(actx.state==='suspended') actx.resume(); var m=actx.createGain(); m.gain.value=.55; m.connect(actx.destination); applause(actx,m,actx.currentTime+.05,3.5,.55); });
-    tb.appendChild(ab);
-    var cb=document.createElement('button'); cb.type='button'; cb.textContent='🙌 拍手＋「わーっ」を聞く'; cb.addEventListener('click',function(){ var AC=window.AudioContext||window.webkitAudioContext; if(!actx) actx=new AC(); if(actx.state==='suspended') actx.resume(); var m=actx.createGain(); m.gain.value=.55; m.connect(actx.destination); var t=actx.currentTime+.05; applause(actx,m,t+.15,3.5,.55); cheer(actx,m,t,2.2,.5); });
-    tb.appendChild(cb);
-    var ct=document.createElement('button'); ct.type='button'; function ctl(){ ct.textContent = CHEER ? '✅ くす玉で「わーっ」を入れる（押すと、入れない）' : '⬜ くす玉で「わーっ」を入れない（押すと、入れる）'; } ctl();
-    ct.addEventListener('click',function(){ CHEER=!CHEER; try{ localStorage.setItem('kd-cheer-test',CHEER?'on':'off'); }catch(e){} ctl(); });
-    tb.appendChild(ct); sndBtn.parentNode.insertBefore(tb,sndBtn.nextSibling);
-  }
   // くす玉の始まり：閉じたくす玉と「割る」ボタン → 3・2・1 → パカッ
   function tick(c,out,t,hi){ var o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=hi?1046:784;
     g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3,t+.005); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g); g.connect(out); o.start(t); o.stop(t+.3); }
