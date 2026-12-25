@@ -183,14 +183,15 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 @keyframes omShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-25deg)}40%{transform:rotate(22deg)}60%{transform:rotate(-16deg)}80%{transform:rotate(10deg)}}
 .om-card{margin:14px auto 0;max-width:420px;padding:16px 14px;border-radius:12px;background:#fffdf6;border:3px double #c8322f;color:#3a2a22;animation:hnBloom .4s ease-out}
 .om-card p{margin:0}
-.om-luck{font-size:34px;font-weight:900;color:#c8322f;letter-spacing:.2em;writing-mode:horizontal-tb}
+.om-luck{font-size:30px;font-weight:900;color:#c8322f;letter-spacing:.08em}
+.om-card.gold{background:linear-gradient(160deg,#fff8d6,#ffe9a0);border-color:#c99a1a}.om-card.gold .om-luck{color:#9a6b00}
 .om-en{margin-top:8px!important;font-size:24px;font-weight:800;color:#1f4f8a;font-family:Georgia,serif}
 .om-yomi{font-size:15px;color:#666}
 .om-ja{margin-top:6px!important;font-size:18px;font-weight:700}
 .om-msg{margin-top:10px!important;padding-top:10px;border-top:1px dashed #e3b5a8;font-size:17px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.hn-grid button .hn-mk,.om-btn .om-box,.om-card{animation:none!important}}
-/* 2026-12-26 90ちゃんのガチャガチャ */
-.gc-machine{width:150px;margin:10px auto 6px}
+/* 2026-12-26 90ちゃんのガチャガチャ（着せかえの90ちゃんが出る） */
+.gc-machine{width:140px;margin:10px auto 6px}
 .gc-machine svg{display:block;width:100%;height:auto}
 .gc-machine .gc-handle{transform-box:fill-box;transform-origin:center}
 .gc-machine.spin svg{animation:gcShake .5s ease-in-out 2}
@@ -200,23 +201,25 @@ ul.my-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column
 .gc-turn{display:block;margin:4px auto 10px;padding:12px 26px;border-radius:999px;border:0;background:#e0718f;color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #a3325a}
 .gc-turn:active{transform:translateY(3px);box-shadow:0 1px 0 #a3325a}
 .gc-turn:disabled{opacity:.7}
-.gc-turn:focus-visible{outline:3px solid #f08aa8;outline-offset:2px}
-.gc-out{min-height:120px;display:flex;align-items:center;justify-content:center}
+.gc-turn:focus-visible,.gc-col button:focus-visible{outline:3px solid #f08aa8;outline-offset:2px}
+.gc-out{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .gc-cap{position:relative;width:64px;height:64px;animation:gcDrop 1.1s cubic-bezier(.3,1.4,.5,1)}
 .gc-cap span{position:absolute;left:0;width:64px;height:32px}
 .gc-top{top:0;border-radius:32px 32px 0 0;background:var(--a)}
 .gc-bot{bottom:0;border-radius:0 0 32px 32px;background:var(--b);border:2px solid var(--a);border-top:0;box-sizing:border-box}
 @keyframes gcDrop{0%{transform:translateY(-60px) rotate(-120deg);opacity:0}50%{transform:translateY(0) rotate(0);opacity:1}70%{transform:translateY(-12px)}100%{transform:translateY(0)}}
-.gc-res{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;animation:ncPop .45s cubic-bezier(.3,1.6,.5,1)}
-.gc-res p{margin:0}
-.gc-face{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(150,120,200,.3)}
-.gc-tag{font-size:15px;font-weight:700;color:#a3325a}
-.gc-en{font-size:26px;font-weight:800;color:#1f4f8a;font-family:Georgia,serif}
-.gc-yomi{font-size:15px;color:#666}
-.gc-ja{font-size:18px;font-weight:700;color:#3a2a22}
-.gc-res.gold .nc-bubble{border-color:#f6c945;background:#fffbe8;color:#7a5200}
-.gc-col{margin-top:10px!important;font-size:15px;color:#5d4a40}
-@media (prefers-reduced-motion:reduce){.gc-machine svg,.gc-handle,.gc-cap,.gc-res{animation:none!important}}
+.gc-name{margin:0;font-weight:800;font-size:19px;color:#a3325a}
+.gc-name.gold{color:#9a6b00}
+.ds-stage{position:relative;width:176px;height:176px;border-radius:50%;padding:6px;background:var(--ds,#d9cdf3);animation:ncPop .45s cubic-bezier(.3,1.6,.5,1)}
+.ds-stage img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ds-stage.gold img{filter:sepia(1) saturate(3.5) hue-rotate(-8deg) brightness(1.08) contrast(1.05)}
+.ds-stage svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);overflow:visible;pointer-events:none}
+.gc-col{margin-top:12px!important;font-size:15px;color:#5d4a40}
+.gc-shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.gc-shelf button{width:44px;height:44px;border-radius:50%;border:2px dashed #e7a9b8;background:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}
+.gc-shelf button.got{border-style:solid;border-color:#e0718f;background:#fff0f4}
+.gc-shelf button:disabled{cursor:default;color:#ccc}
+@media (prefers-reduced-motion:reduce){.gc-machine svg,.gc-handle,.gc-cap,.ds-stage{animation:none!important}}
 /* ===== ここから：12月のアドベントカレンダー（2026-12-04） ===== */
 .ad{margin-top:6px;padding-top:14px;border-top:2px dashed var(--warm-ink)}
 .ad-top{margin:0 0 16px;padding:14px 12px;border-radius:18px;background:linear-gradient(170deg,#fff6f6 0%,#fffbea 60%,#eefaf3 100%);border:2px solid #f3b9b9}
@@ -603,7 +606,7 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
       </div>
       <div class="om" id="omikuji" hidden>
         <h3>🎍 新年の英語おみくじ</h3>
-        <p class="hn-sub">おみくじを引くと、今年のあなたへの<br>英語のひとことが出てきます。<br>何回引いても大丈夫です。</p>
+        <p class="hn-sub">90プログラムだけの、おみくじです。<br>出るのは、ぜんぶ大吉！<br>今年のあなたへの、英語のひとことつき。</p>
         <button type="button" class="om-btn" id="om-btn"><span class="om-box" aria-hidden="true">🎋</span><span id="om-lbl">おみくじを引く</span></button>
         <div class="om-card" id="om-card" aria-live="polite" hidden></div>
       </div>
@@ -4601,63 +4604,56 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
 
         <div class="nc-game" id="nc-game">
           <p class="nc-game-h">🎓 90ちゃんのガチャガチャ</p>
-          <p class="nc-game-sub">ハンドルを回すと、カプセルがころん。<br>90ちゃんのひとことや、短い英語が出てきます。</p>
+          <p class="nc-game-sub">ハンドルを回すと、カプセルがころん。<br>中から、いろんな服を着た90ちゃんが出てくるよ。<br>めったに出ない、金ピカの90ちゃんも！</p>
           <div class="gc-machine" id="gc-machine" aria-hidden="true"><svg viewBox="0 0 160 190"><circle cx="80" cy="66" r="58" fill="#e9f6ff" stroke="#8cc4ef" stroke-width="4"/><g><circle cx="52" cy="80" r="14" fill="#ff9fb2"/><circle cx="82" cy="92" r="14" fill="#ffd27a"/><circle cx="110" cy="78" r="14" fill="#8fd8b5"/><circle cx="66" cy="54" r="14" fill="#c9b6ff"/><circle cx="98" cy="50" r="14" fill="#8cc4ef"/><circle cx="58" cy="104" r="13" fill="#ffd27a"/><circle cx="104" cy="104" r="13" fill="#ff9fb2"/></g><path d="M44 40 q10-16 28-20" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="22" y="116" width="116" height="66" rx="12" fill="#f5a3bc"/><rect x="58" y="160" width="44" height="20" rx="6" fill="#7a3550"/><g class="gc-handle"><circle cx="80" cy="138" r="15" fill="#fff" stroke="#7a3550" stroke-width="3"/><rect x="77" y="125" width="6" height="26" rx="3" fill="#7a3550"/></g></svg></div>
           <button type="button" class="gc-turn" id="gc-turn">ハンドルを回す</button>
-          <div class="gc-out" id="gc-out" aria-live="polite"><p class="nc-bubble">どんなカプセルが出るかな？✨</p></div>
-          <p class="gc-col">集めたカプセル：<b id="gc-num">0</b> / <span id="gc-all">0</span>しゅるい</p>
+          <div class="gc-out" id="gc-out" aria-live="polite"><p class="nc-bubble">どの90ちゃんが出るかな？✨</p></div>
+          <p class="gc-col">集めた90ちゃん：<b id="gc-num">0</b> / <span id="gc-all">0</span>（押すと、もう一度見られます）</p>
+          <div class="gc-shelf" id="gc-shelf"></div>
         </div>
         <script>
         (function(){
           var turn=document.getElementById('gc-turn'); if(!turn||turn.dataset.ready) return; turn.dataset.ready='1';
-          var out=document.getElementById('gc-out'), mach=document.getElementById('gc-machine'), numEl=document.getElementById('gc-num');
+          var out=document.getElementById('gc-out'), mach=document.getElementById('gc-machine'), shelf=document.getElementById('gc-shelf');
           var FACE=(document.querySelector('#q-90chan .nc-face-img')||{}).src||'';
-          var ITEMS=[
-            ['w','やっほー！今日もここに来てくれて、ありがとう🎓💛'],
-            ['w','一歩ずつで大丈夫。90ちゃんは、いつも応援してるよ📣'],
-            ['w','ちょっと疲れた日は、深呼吸してね。すーっ、ふーっ🍃'],
-            ['w','昨日より、ちょっとだけ前に進んでるよ✨'],
-            ['w','がんばってるあなたに、90ちゃんの拍手！ぱちぱちぱち👏'],
-            ['w','お休みした日があっても大丈夫。また会えて嬉しいな🌷'],
-            ['w','できたこと、一つ思い出してみて。それ、すごいことだよ🌟'],
-            ['w','温かい飲み物でも飲んで、一緒にひと休みしよ☕'],
-            ['w','あなたのペースが、一番いいペースだよ🐾'],
-            ['w','嬉しいことがあったら、90ちゃんにも教えてね🎉'],
-            ['w','続けてるって、それだけで素敵なことだよ💐'],
-            ['w','90ちゃん、あなたのことが大好き！💕'],
-            ['e','Good job!','グッ・ジョブ','よくできました！'],
-            ['e','Nice try!','ナイス・トライ','いいチャレンジだったね！'],
-            ['e','Keep it up!','キープ・イット・アップ','その調子！'],
-            ['e','Take a break.','テイク・ア・ブレイク','ひと休みしよう。'],
-            ['e','See you tomorrow!','シー・ユー・トゥモロー','また明日ね！'],
-            ['e','Have a nice day!','ハブ・ア・ナイス・デイ','よい1日を！'],
-            ['e','You made it!','ユー・メイド・イット','やったね！（できたね）'],
-            ['e',"I'm proud of you.",'アイム・プラウド・オブ・ユー','あなたのこと、誇りに思うよ。'],
-            ['g','金のカプセル！めったに出ない、大当たりだよ✨ 今日のあなたに、90ちゃんから金のはなまる💮']
+          // 角帽をかくす白いもこもこ（帽子をかぶりかえるときに使う）
+          var FLUFF='<g fill="#fff"><ellipse cx="50" cy="23" rx="31" ry="15"/><circle cx="24" cy="31" r="8"/><circle cx="23" cy="38" r="5"/><circle cx="34" cy="13" r="8"/><circle cx="50" cy="9" r="9"/><circle cx="66" cy="12" r="8"/><circle cx="77" cy="22" r="7"/></g>';
+          var LIST=[
+            ['🎓','いつもの90ちゃん','#d9cdf3','','いつもの角帽、お気に入りなの。今日もよろしくね🎓'],
+            ['🏯','ちょんまげの90ちゃん','#f3e2c4',FLUFF+'<path d="M38 17 Q46 9 58 11 Q66 12 72 8 L75 12 Q68 17 60 18 Q50 20 40 21 Z" fill="#2a2a2a"/><rect x="55" y="11" width="3.5" height="8" rx="1" fill="#fff"/>','ござる！ 拙者、英語を学ぶ90ちゃんでござる🏯'],
+            ['👘','お正月の90ちゃん','#ffe3a6',FLUFF+'<g transform="translate(74 18)"><circle r="6" fill="#e84a6f"/><circle r="2.4" fill="#ffd27a"/><circle cx="-7" cy="4" r="3.5" fill="#ff9fb2"/></g><path d="M26 100 L42 82 L50 92 L58 82 L74 100 Z" fill="#c8322f"/><path d="M42 82 L50 94 L58 82" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>','あけましておめでとう！ Happy New Year! 🎍'],
+            ['🏮','お祭りの90ちゃん','#d6ecff',FLUFF+'<path d="M18 30 Q50 21 84 30" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M18 30 Q50 21 84 30" stroke="#1f4f8a" stroke-width="8" fill="none" stroke-dasharray="4 4"/><path d="M84 30 l8 -6 l2 5 z M84 31 l9 4 l-3 4 z" fill="#1f4f8a"/><path d="M24 100 L41 82 L59 82 L76 100 Z" fill="#1f4f8a"/><path d="M41 82 L47 100 M59 82 L53 100" stroke="#fff" stroke-width="3"/><text x="50" y="98" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">祭</text>','わっしょい！ わっしょい！ 元気に続けよう🏮'],
+            ['🎅','サンタの90ちゃん','#cfe8d6',FLUFF+'<path d="M16 36 C18 14 40 2 60 5 C74 7 84 15 90 26 L84 31 C78 23 71 19 64 19 C72 25 78 31 80 36 Z" fill="#d7282f"/><rect x="12" y="29" width="74" height="11" rx="5.5" fill="#fff"/><circle cx="89" cy="29" r="6.5" fill="#fff"/>','メリークリスマス！ Merry Christmas! 🎄'],
+            ['🧣','マフラーの90ちゃん','#e2f2ff','<path d="M22 80 Q50 91 78 80 L80 89 Q50 102 20 89 Z" fill="#2e7d5b"/><path d="M28 85 Q50 95 72 85" stroke="#d7282f" stroke-width="2.5" fill="none"/><rect x="60" y="88" width="11" height="13" rx="2" fill="#2e7d5b"/><path d="M60 94 h11" stroke="#d7282f" stroke-width="2.5"/>','寒い日は、あったかくしてね。 Stay warm! 🧣'],
+            ['✨','金ピカの90ちゃん','#ffe27a','<g fill="#fff8d0"><path d="M10 20 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M90 60 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M86 12 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z"/></g>','大当たり！ キンキラキンの90ちゃんだよ✨ 今日はいいことあるかも！','gold']
           ];
-          var COLORS=[['#ff9fb2','#fff'],['#ffd27a','#fff'],['#8fd8b5','#fff'],['#c9b6ff','#fff'],['#8cc4ef','#fff']];
-          var KEY='nc-gacha', got={};
+          var KEY='nc-gacha-dress', got={};
           try{ got=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ got={}; }
-          document.getElementById('gc-all').textContent=ITEMS.length;
-          function cnt(){ var n=0; for(var k in got){ if(got[k]) n++; } numEl.textContent=n; }
-          cnt();
-          function draw(){ if(Math.random()<0.06) return ITEMS.length-1; return Math.floor(Math.random()*(ITEMS.length-1)); }
+          document.getElementById('gc-all').textContent=LIST.length;
+          function show(i){
+            var o=LIST[i]; out.innerHTML='';
+            var st=document.createElement('div'); st.className='ds-stage'+(o[5]?' gold':''); st.style.setProperty('--ds',o[2]);
+            st.innerHTML='<img alt="" src="'+FACE+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+o[3]+'</svg>';
+            var nm=document.createElement('p'); nm.className='gc-name'+(o[5]?' gold':''); nm.textContent=o[0]+' '+o[1];
+            var bb=document.createElement('p'); bb.className='nc-bubble pop'; bb.textContent=o[4];
+            out.appendChild(st); out.appendChild(nm); out.appendChild(bb);
+            if(window.__jpPhrase) window.__jpPhrase(bb);
+          }
+          function shelfDraw(){
+            shelf.innerHTML=''; var n=0;
+            LIST.forEach(function(o,i){ var b=document.createElement('button'); b.type='button';
+              if(got[i]){ n++; b.className='got'; b.textContent=o[0]; b.setAttribute('aria-label',o[1]); b.addEventListener('click',function(){ show(i); }); }
+              else { b.textContent='？'; b.disabled=true; b.setAttribute('aria-label','まだ出ていません'); }
+              shelf.appendChild(b); });
+            document.getElementById('gc-num').textContent=n;
+          }
+          shelfDraw();
+          function draw(){ if(Math.random()<0.07) return LIST.length-1; return Math.floor(Math.random()*(LIST.length-1)); }
           turn.addEventListener('click',function(){
             turn.disabled=true; mach.classList.remove('spin'); void mach.offsetWidth; mach.classList.add('spin');
-            var i=draw(), it=ITEMS[i], c=it[0]==='g'?['#f6c945','#fff3c4']:COLORS[Math.floor(Math.random()*COLORS.length)];
+            var i=draw(), gold=!!LIST[i][5], cols=[['#ff9fb2','#fff'],['#ffd27a','#fff'],['#8fd8b5','#fff'],['#c9b6ff','#fff'],['#8cc4ef','#fff']], c=gold?['#e8b830','#fff3c4']:cols[Math.floor(Math.random()*cols.length)];
             out.innerHTML='<div class="gc-cap" style="--a:'+c[0]+';--b:'+c[1]+'"><span class="gc-top"></span><span class="gc-bot"></span></div>';
-            setTimeout(function(){
-              out.innerHTML='';
-              var box=document.createElement('div'); box.className='gc-res'+(it[0]==='g'?' gold':'');
-              if(it[0]==='e'){
-                box.innerHTML='<p class="gc-tag">今日の英語</p><p class="gc-en"></p><p class="gc-yomi"></p><p class="gc-ja"></p>';
-                var ps=box.querySelectorAll('p'); ps[1].textContent=it[1]; ps[2].textContent='（'+it[2]+'）'; ps[3].textContent=it[3];
-              } else {
-                box.innerHTML='<img class="gc-face" alt="" src="'+FACE+'"><p class="nc-bubble pop"></p>'; box.querySelector('p').textContent=it[1];
-              }
-              out.appendChild(box); got[i]=1; try{ localStorage.setItem(KEY,JSON.stringify(got)); }catch(e){} cnt();
-              turn.disabled=false; turn.textContent='もう一回、回す';
-            },1100);
+            setTimeout(function(){ show(i); got[i]=1; try{ localStorage.setItem(KEY,JSON.stringify(got)); }catch(e){} shelfDraw(); turn.disabled=false; turn.textContent='もう一回、回す'; },1100);
           });
         })();
         </script>
@@ -5239,7 +5235,9 @@ var DIAL=null;
 (function(){
   var hn=document.getElementById('hanamaru'), om=document.getElementById('omikuji'), top=document.getElementById('season-top');
   if(!hn||!om) return;
-  var now=new Date(), showOm=(now.getMonth()!==11)||location.hash==='#omikuji';
+  // おみくじを出さないときは OMIKUJI を false にする（はなまるがそのまま残る）
+  var OMIKUJI=true;
+  var now=new Date(), showOm=OMIKUJI&&((now.getMonth()!==11)||location.hash==='#omikuji');
   if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年の英語おみくじ'); }
   // --- はなまる ---
   var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','瞬間英作文を、声に出した','日報を書いた','お休みしても、また戻ってきた','わからないことを、質問した','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
@@ -5257,27 +5255,24 @@ var DIAL=null;
   });
   count();
   // --- 英語おみくじ ---
-  var LUCK=['大吉','大吉','中吉','中吉','小吉','吉','末吉'];
+  // 90プログラム専用おみくじ：全部「大吉」。90大吉（金色）はめったに出ない大当たり
   var WORDS=[
-    ['Step by step.','ステップ・バイ・ステップ','一歩ずつ。','あせらなくて大丈夫。今年も一歩ずつ進もうね。'],
-    ['Keep going!','キープ・ゴーイング','その調子で、続けよう！','去年の続きを、今年も少しずつ。'],
-    ['You can do it.','ユー・キャン・ドゥー・イット','あなたなら、できる。','できるかな、と思ったら、この言葉を思い出してね。'],
-    ['Every day counts.','エブリデイ・カウンツ','毎日が、大切。','5分だけの日も、ちゃんと数に入っています。'],
-    ['Practice makes perfect.','プラクティス・メイクス・パーフェクト','練習が、上手を作る。','くり返した分だけ、口が覚えてくれます。'],
-    ['Take it easy.','テイク・イット・イージー','気楽にいこう。','がんばりすぎず、長く楽しく続けよう。'],
-    ['One day at a time.','ワン・デイ・アット・ア・タイム','1日ずつ。','先のことより、まずは今日の1つ。'],
-    ['Believe in yourself.','ビリーブ・イン・ユアセルフ','自分を、信じて。','ここまで続けてきたあなたなら、大丈夫。'],
-    ['Better late than never.','ベター・レイト・ザン・ネバー','やらないより、遅れてでもやる方がいい。','お休みしても、また始めればいいんです。'],
-    ['Happy New Year!','ハッピー・ニュー・イヤー','あけまして、おめでとう！','今年も、英語と一緒に楽しくいこうね。']
+    ['🏠 おかえり大吉','Welcome back!','ウェルカム・バック','おかえりなさい！','お休みしても大丈夫。戻ってきたあなたが、いちばんえらい。'],
+    ['🌱 こつこつ大吉','Step by step.','ステップ・バイ・ステップ','一歩ずつ。','小さな一歩が、ちゃんと積もっています。'],
+    ['💬 ひとこと大吉','Just say it!','ジャスト・セイ・イット','とにかく、言ってみよう！','今年は、英語でひとこと、声に出してみよう。'],
+    ['🍵 のんびり大吉','Take your time.','テイク・ユア・タイム','ゆっくりでいいよ。','あなたのペースが、いちばんのペース。'],
+    ['🤝 なかま大吉',"We're in this together.",'ウィア・イン・ディス・トゥギャザー','わたしたちは、一緒だよ。','90プログラムの仲間が、いつもそばにいます。'],
+    ['✨ 90大吉','This is your year!','ディス・イズ・ユア・イヤー','今年は、あなたの年！','大当たり！ 今年は、英語がもっと楽しくなる年です✨','gold']
   ];
   var btn=document.getElementById('om-btn'), card=document.getElementById('om-card'), last=-1;
   btn.addEventListener('click',function(){
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); btn.disabled=true;
     setTimeout(function(){
-      var i; do{ i=Math.floor(Math.random()*WORDS.length); }while(i===last && WORDS.length>1); last=i;
-      var w=WORDS[i], l=LUCK[Math.floor(Math.random()*LUCK.length)];
+      var i; if(Math.random()<0.08) i=WORDS.length-1; else { do{ i=Math.floor(Math.random()*(WORDS.length-1)); }while(i===last); } last=i;
+      var w=WORDS[i];
+      card.className='om-card'+(w[5]?' gold':'');
       card.innerHTML='<p class="om-luck"></p><p class="om-en"></p><p class="om-yomi"></p><p class="om-ja"></p><p class="om-msg"></p>';
-      var ps=card.querySelectorAll('p'); ps[0].textContent=l; ps[1].textContent=w[0]; ps[2].textContent='（'+w[1]+'）'; ps[3].textContent=w[2]; ps[4].textContent=w[3];
+      var ps=card.querySelectorAll('p'); ps[0].textContent=w[0]; ps[1].textContent=w[1]; ps[2].textContent='（'+w[2]+'）'; ps[3].textContent=w[3]; ps[4].textContent=w[4];
       card.hidden=false; card.style.animation='none'; void card.offsetWidth; card.style.animation='';
       btn.disabled=false; document.getElementById('om-lbl').textContent='もう一回、引く';
     },650);
@@ -5328,7 +5323,7 @@ var DIAL=null;
     root.classList.add('jp-phrase');
   }
   window.__jpPhrase=run;
-  ['q-malaysia','q-itsuka'].forEach(function(id){ run(document.getElementById(id)); });
+  ['q-malaysia','q-itsuka','nc-game'].forEach(function(id){ run(document.getElementById(id)); });
   [].forEach.call(document.querySelectorAll('.ad-top'),run);
 })();
 // ===== ここから：12月のアドベントカレンダーの JS（2026-12-04） =====
@@ -5499,7 +5494,7 @@ var DIAL=null;
   // ---- 4. recently added / changed ----
   var NEWS=[
     ['12/26','season-top','ページの上の方に「💮 今年のわたしに、はなまる」が入りました。1月からは「新年の英語おみくじ」に替わります'],
-    ['12/26','q-90chan','「90ちゃんのお手紙」が「90ちゃんのガチャガチャ」に替わりました'],
+    ['12/26','q-90chan','「90ちゃんのお手紙」が「90ちゃんのガチャガチャ」に替わりました。いろんな服の90ちゃんが出てきます'],
     ['12/23','q-itsuka','新しく「🕊️ 自分と人生を大切に」の場所を作りました。ちなコーチの12/23の楽屋トークの言葉です'],
     ['12/22','q-shadowfast','新しく「リスニング（シャドーイング）が速すぎて、口が回らない」を入れました。ちなコーチの言葉も入っています'],
     ['12/21','q-offkai1221','新しく「☕ オフ会のあとに、ちなコーチから」を入れました。12/21のきまぐれラジオの言葉と、今日の英語（ripple effect）です'],
