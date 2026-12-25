@@ -5237,11 +5237,14 @@ var DIAL=null;
   if(!hn||!om) return;
   // おみくじを出さないときは OMIKUJI を false にする（はなまるがそのまま残る）
   var OMIKUJI=true;
-  var now=new Date(), showOm=OMIKUJI&&((now.getMonth()!==11)||location.hash==='#omikuji');
+  // 日本時間で決める（1月1日0時から）。#omikuji での試し見は、下書き（本番のアドレス以外）だけ
+  var now=new Date(), jst=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000);
+  var preview=location.hash==='#omikuji' && !/english-90days\.vercel\.app$/.test(location.hostname);
+  var showOm=OMIKUJI&&((jst.getMonth()!==11)||preview);
   if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年の英語おみくじ'); }
   // --- はなまる ---
   var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','瞬間英作文を、声に出した','日報を書いた','お休みしても、また戻ってきた','わからないことを、質問した','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
-  var KEY='hanamaru-'+now.getFullYear(), on={};
+  var KEY='hanamaru-'+jst.getFullYear(), on={};
   try{ on=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ on={}; }
   var grid=document.getElementById('hn-grid'), num=document.getElementById('hn-num'), msg=document.getElementById('hn-msg');
   function count(){ var n=0; for(var k in on){ if(on[k]) n++; } num.textContent=n;
@@ -5493,7 +5496,7 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
-    ['12/26','season-top','ページの上の方に「💮 今年のわたしに、はなまる」が入りました。1月からは「新年の英語おみくじ」に替わります'],
+    ['12/26','season-top','ページの上の方に「💮 今年のわたしに、はなまる」が入りました。今年できたことを押してみてね'],
     ['12/26','q-90chan','「90ちゃんのお手紙」が「90ちゃんのガチャガチャ」に替わりました。いろんな服の90ちゃんが出てきます'],
     ['12/23','q-itsuka','新しく「🕊️ 自分と人生を大切に」の場所を作りました。ちなコーチの12/23の楽屋トークの言葉です'],
     ['12/22','q-shadowfast','新しく「リスニング（シャドーイング）が速すぎて、口が回らない」を入れました。ちなコーチの言葉も入っています'],
