@@ -4661,7 +4661,7 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
             var st=document.createElement('div'); st.className='ds-stage'+(gold&&!IMG[i]?' gold':''); st.style.setProperty('--ds',o[2]);
             st.innerHTML='<img alt="" src="'+(IMG[i]||FACE)+'">'+(!IMG[i]&&i>0?'<span class="gc-mark" aria-hidden="true">'+o[0]+'</span>':'');
             var nm=document.createElement('p'); nm.className='gc-name'+(gold?' gold':''); nm.textContent=o[1];
-            var bb=document.createElement('p'); bb.className='nc-bubble pop'; bb.textContent=o[4];
+            var bb=document.createElement('p'); bb.className='nc-bubble pop'; bb.textContent=o[4]; if(i===2){var _n=new Date(),_j=new Date(_n.getTime()+(_n.getTimezoneOffset()+540)*60000); if(_j.getMonth()===11) bb.textContent='もうすぐお正月だね！ New Year is coming! 🎍';}
             if(fresh) rv.appendChild(hd);
             rv.appendChild(st); rv.appendChild(nm);
             if(!IMG[i]&&i>0){ var tmp=document.createElement('p'); tmp.className='gc-tmp'; tmp.textContent='（いまは仮の絵です。着せかえの絵は準備中）'; rv.appendChild(tmp); }
