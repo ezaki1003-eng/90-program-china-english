@@ -5730,7 +5730,8 @@ var DIAL=null;
   // ページを開くたびに、必ず音なしから始める（前に選んだことは覚えない）
   try{ localStorage.removeItem(SKEY); }catch(e){}
   function sndLabel(){ [sndBtn,document.getElementById('om-snd')].forEach(function(b){ if(!b) return; b.setAttribute('aria-pressed',sndOn?'true':'false'); b.textContent = sndOn ? '🔊 音が出ます（押すと音なし）' : '🔇 いまは音なし（押すと音が出ます）'; }); }
-  function wake(){ if(!sndOn) return null; try{ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; actx=new AC(); } if(actx.state==='suspended') actx.resume(); }catch(e){ return null; } loadSfx(actx); return actx; }
+  var unlocked=false; function unlockIOS(){ if(unlocked) return; unlocked=true; try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){} try{ var a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='); a.setAttribute('playsinline',''); a.volume=0; var pr=a.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+  function wake(){ if(!sndOn) return null; unlockIOS(); try{ if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; actx=new AC(); } if(actx.state==='suspended') actx.resume(); }catch(e){ return null; } loadSfx(actx); return actx; }
   // 録音の音（CC0・出どころは sounds/README.md）。音ありにした人だけ、そのとき読みこむ
   var SFX={cheer:'sounds/kd-cheer.mp3',clap:'sounds/kd-clap.mp3',pop:'sounds/kd-popper.mp3',fan:'sounds/kd-fanfare.mp3'}, sfxBuf={}, sfxLoading=false;
   function loadSfx(c){ if(!c||sfxLoading) return; sfxLoading=true; Object.keys(SFX).forEach(function(k){ if(sfxBuf[k]) return;
