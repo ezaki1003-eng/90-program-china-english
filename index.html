@@ -5928,10 +5928,10 @@ var DIAL=null;
     // 大吉のうしろで、みんなが「わーっ」（いろんな人と、未年の羊・馬・動物たち、晴れ着の90ちゃん）
     tms.push(setTimeout(function(){ if(!x.isConnected) return; var sl=x.querySelector('.omx-slip').getBoundingClientRect();
       var cr=document.createElement('div'); cr.className='omx-crowd'; cr.setAttribute('aria-hidden','true');
-      var P=['🙋‍♀️','🐑','👏','🙌','🧑‍🦳','🐴','🥳','🙋‍♂️','🐑','👩‍🦱','🤗','🐶','🙆‍♀️','👴','🐑','👧','🐱','🙌','👨‍🦲','🐑'];
+      var P=['🦸‍♀️','🐑','👏🏿','🙋🏼‍♀️','🐴','🦸🏾‍♂️','🥳','👳🏽‍♂️','🐑','🙌🏻','🦸‍♂️','🧕🏾','👱🏼‍♀️','🙋🏿‍♂️','🐑','👩🏽‍🦱','🦸🏻‍♀️','🧔🏻‍♂️','🐶','👨🏾‍🦳','🤗','🧑🏽‍🦱','🐱','🙆🏼‍♀️','👧🏾','🐑'];
       P.forEach(function(e,i){ var sp=document.createElement('span'); sp.textContent=e;
         if(i<11){ sp.style.left=(sl.left-14+i*((sl.width-6)/10))+'px'; sp.style.top=(sl.top-40+(i%2?-8:4))+'px'; }
-        else { var j=i-11, side=j%2; sp.style.left=(side?sl.right-16:sl.left-22)+'px'; sp.style.top=(sl.top+20+Math.floor(j/2)*Math.max(40,(sl.height-40)/5))+'px'; }
+        else { var j=i-11, side=j%2; sp.style.left=(side?sl.right-16:sl.left-22)+'px'; sp.style.top=(sl.top+14+Math.floor(j/2)*Math.max(32,(sl.height-30)/Math.ceil((P.length-11)/2)))+'px'; }
         sp.style.setProperty('--d',(Math.random()*.5)+'s'); sp.style.setProperty('--tw',(Math.random()*16-8)+'deg'); cr.appendChild(sp); });
       x.insertBefore(cr,x.querySelector('.omx-slip'));
       var n9=document.createElement('div'); n9.className='omx-90'; n9.style.top=(sl.bottom-12)+'px';
