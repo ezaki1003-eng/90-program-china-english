@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>90プログラム こまったときガイド</title>
+<title>90プログラム みんなの便利帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
@@ -29,6 +29,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:19p
 .draft{background:var(--warm);color:var(--warm-ink);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.6;font-weight:700}
 header h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.35;margin:0;text-wrap:balance}
 header p{margin:6px 0 0;color:var(--sub);font-size:17px}
+header p.h-sub{color:var(--accent-ink);font-weight:700}
 .search{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
 .search-h{display:block;margin-bottom:6px;font-weight:800;font-size:21px;color:var(--ink)}
 .search-h small{display:block;font-size:15px;font-weight:600;color:var(--sub)}
@@ -716,7 +717,8 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
 <div class="wrap">
 
   <header>
-    <h1>困ったときガイド</h1>
+    <h1>みんなの便利帳</h1>
+    <p class="h-sub">使い方・よくある質問・もっと楽しむコツ</p>
     <p data-t="55">あてはまるものをタップすると、答えが開きます。</p>
   </header>
   <div class="search">
@@ -1349,7 +1351,7 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <a class="btn" href="https://app.the-online-class.com/" target="_top"><svg aria-hidden="true"><use href="#i-link"/></svg>オンクラスを開く</a>
       </div>
     </details>
-    <details id="q-vpn" data-y="こまったとき こまったときがいど がいど ひらかない あかない ひらけない いっかいで にかい かいがい ぶいぴーえぬ ぶいぴーえん らいん めにゅー くるくる よみこみ とまる あいふぉん" data-k="こまったとき 困ったとき ガイド 開かない 開けない 1回で 2回 海外 VPN LINE メニュー 読み込み 止まる iPhone">
+    <details id="q-vpn" data-y="こまったとき こまったときがいど みんなのべんりちょう べんりちょう がいど ひらかない あかない ひらけない いっかいで にかい かいがい ぶいぴーえぬ ぶいぴーえん らいん めにゅー くるくる よみこみ とまる あいふぉん" data-k="こまったとき 困ったとき みんなの便利帳 便利帳 ガイド 開かない 開けない 1回で 2回 海外 VPN LINE メニュー 読み込み 止まる iPhone">
       <summary data-t="2249">LINEの「困ったとき」を押しても、1回で開かない</summary>
       <div class="ans">
         <p class="lead" data-t="2250">海外にお住まいで <b>VPN</b> を使っていると、このガイドが1回で開かないことがあります。</p>
@@ -3944,7 +3946,7 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         </div>
         <button type="button" class="ts-more-btn" aria-expanded="false" aria-controls="rq11-3"><span data-t="2237">Q. 分からないことがあったら、どこに聞けばいいですか？</span></button>
         <div class="ts-more ts-box" id="rq11-3" hidden>
-          <p data-t="2238"><b>A.</b> まず「困った時ガイド」（このページ）で調べ、それでも解決しないことはどんどん質問部屋で聞いてください。もらった質問によってガイドも更新され、よりよい場所になっていきます。<small class="rq-d">（11/18、11/25）</small></p>
+          <p data-t="2238"><b>A.</b> まず「みんなの便利帳」（このページ。前の名前は「困った時ガイド」）で調べ、それでも解決しないことはどんどん質問部屋で聞いてください。もらった質問によってガイドも更新され、よりよい場所になっていきます。<small class="rq-d">（11/18、11/25）</small></p>
         </div>
         <button type="button" class="ts-more-btn" aria-expanded="false" aria-controls="rq11-4"><span data-t="2239">Q. 「90ちゃん」とは何ですか？</span></button>
         <div class="ts-more ts-box" id="rq11-4" hidden>
@@ -5199,6 +5201,7 @@ document.getElementById('pick').addEventListener('click',function(){
     ['🕊️','自分と人生を大切に',['q-itsuka'],'jibun'],
     ['📱','iPhone の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t14','q-t49','q-studyplus','q-shunkan','q-shunkan-ver','q-t36','q-listening','q-ultlisten'],null,'ios'],
     ['🤖','Android の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t49','q-studyplus','q-t36','q-listening','q-ultlisten'],null,'android'],
+    ['🌟','もっと楽しむコツ',['q-moku','q-others','q-t7','q-kufu-keep','q-90chan','q-malaysia','q-media','q-offkai']],
     ['🔰','はじめたばかり',['q-t18','q-tools','q-t8','q-t12','q-t13','q-typelist','q-t29','q-master','q-drill','q-studyplus','q-all','q-words','q-t28']],
     ['📅','90日を過ぎたら',['q-day90','q-t47','q-t48','q-audioagain','q-t34','q-reading','q-t36','q-readhow','q-tadoku','q-listening','q-ultlisten','q-tango','q-exam','q-eiken','q-eiken-study','q-eiken-day','q-toeic','q-othertext','q-hanon']],
     ['⏱️','もくもく学習部屋',['q-moku','q-moku-voice','q-moku-chat','q-moku-app','q-moku-dm','q-moku-nippo','q-moku-total']],
@@ -6050,6 +6053,7 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['12/31','theme-btns','「こまったときガイド」の名前が「みんなの便利帳」に変わりました。中身も場所も、いままでどおりです。テーマに「🌟 もっと楽しむコツ」もできました'],
     ['12/31','q-moku-nippo','「もくもく学習部屋の学習時間を、日報に貼りたい」を直しました。90ちゃんのDMから、時間だけをコピーできるようになりました'],
     ['12/31','q-moku-total','「みんなの合計時間と、いまいる街を見たい」を直しました。写真をいまの表示に替えて、みんなの旅の説明を足しました'],
     ['12/29','q-moku','新しく「もくもく学習部屋って、なに？ どうやって使うの？」を入れました。写真つきです'],
