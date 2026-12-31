@@ -809,7 +809,7 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
           <img class="om-90" id="om-90" alt="" hidden></div>
         <h3 class="om-ake"><span class="om-ph">あけまして</span><span class="om-ph">おめでとう！</span></h3>
         <p class="om-yr"><span class="om-ph"><span id="om-year">2027</span>年も、一緒に。</span><span class="om-ph">あなたのペースで。</span></p>
-        <p class="hn-sub">90プログラムだけの、英語おみくじ。<br>出るのは、ぜんぶ大吉！<br>でも、いろんな大吉があるよ。<br>あなたは、どの大吉かな？</p>
+        <p class="hn-sub">90プログラムだけの、おみくじ。<br>出るのは、ぜんぶ大吉！<br>でも、いろんな大吉があるよ。<br>あなたは、どの大吉かな？</p>
         <button type="button" class="om-btn" id="om-btn"><span class="om-box" aria-hidden="true">🎋</span><span id="om-lbl">おみくじを引く</span></button>
         <button type="button" class="hn-snd om-snd" id="om-snd" aria-pressed="false">🔇 いまは音なし（押すと音が出ます）</button>
         <div class="om-card" id="om-card" aria-live="polite" hidden></div>
@@ -5657,7 +5657,7 @@ var DIAL=null;
   var now=new Date(), jst=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000);
   var preview=location.hash==='#omikuji' && !/english-90days\.vercel\.app$/.test(location.hostname);
   var showOm=OMIKUJI&&((jst.getMonth()!==11)||preview);
-  if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年の英語おみくじ'); }
+  if(showOm){ hn.hidden=true; om.hidden=false; if(top) top.setAttribute('aria-label','新年のおみくじ'); }
   // --- はなまる ---
   var ITEMS=['1日でも、英語を聞いた','90プログラムを始めた','文法ドリルを1ページでもやった','英語を、声に出してみた','日報を書いた','自分のペースで、ここまで来た','新しい英語の言葉に、出会えた','仲間の投稿に、スタンプを押した','英語で、何か1つ言えた','忙しい日も、5分だけやった','セミナーやラジオを聞いた','今日、このページを開いた'];
   var KEY='hanamaru-'+jst.getFullYear(), on={};
@@ -6169,7 +6169,7 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
-    ['1/1','season-top','ページの上が「🎍 あけましておめでとう」になりました。英語おみくじを引いてみてね。いろんな大吉があります'],
+    ['1/1','season-top','ページの上が「🎍 あけましておめでとう」になりました。おみくじを引いてみてね。いろんな大吉があります'],
     ['12/31','q-moku-nippo','「もくもく学習部屋の学習時間を、日報に貼りたい」を直しました。90ちゃんのDMから、時間だけをコピーできるようになりました'],
     ['12/31','q-moku-total','「みんなの合計時間と、いまいる街を見たい」を直しました。写真をいまの表示に替えて、みんなの旅の説明を足しました'],
     ['12/29','q-moku','新しく「もくもく学習部屋って、なに？ どうやって使うの？」を入れました。写真つきです'],
