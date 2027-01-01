@@ -707,6 +707,59 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
 /* 2026-11-30 90ちゃんの本物の絵 */
 .nc-face-img{flex:none;width:120px;height:120px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(150,120,200,.3);background:#d9cdf3}
 .nc-mini{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 8px rgba(150,120,200,.3);animation:ncPop .45s cubic-bezier(.3,1.6,.5,1)}
+/* 2026-12-31 2026年のまとめ */
+#q-matome2026{border-color:#f0c36a}
+#q-matome2026[open]{border-color:#d99a2b;background:#fffaf0}
+#q-matome2026[open]>summary{color:#7a4a00}
+#q-matome2026 p{margin:0}
+#q-matome2026 a{color:#1a5a92;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.mt-ans{padding:0 12px 16px;display:flex;flex-direction:column;gap:12px;color:#33291c}
+.mt-top{padding:22px 14px;border-radius:16px;background:#24406b;color:#fff;text-align:center}
+.mt-top b{display:block;font-family:var(--display);font-size:27px;line-height:1.45;color:#ffe3a0}
+.mt-top p{padding-top:8px;font-size:18px}
+.mt-hint{text-align:center;font-size:17px;color:#63523a}
+.mt-band,.mt-q{position:relative}
+.mt-band{border:2px solid #ecc987;border-radius:14px;background:#fff}
+.mt-band>input,.mt-q>input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.mt-band>label{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 44px 10px 14px;border-radius:12px;background:#ffeccc;color:#5c3a00;font-family:var(--display);font-weight:700;font-size:19px;line-height:1.4;cursor:pointer;position:relative}
+.mt-band>label::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:3px solid #b04a1c;border-bottom:3px solid #b04a1c;transform:translateY(-70%) rotate(45deg)}
+.mt-band>input:checked+label{border-radius:12px 12px 0 0}
+.mt-band>input:checked+label::after{transform:translateY(-30%) rotate(-135deg)}
+.mt-band>input:focus-visible+label,.mt-q>input:focus-visible+label{outline:3px solid #1a5a92;outline-offset:2px}
+.mt-in{display:none;padding:14px;flex-direction:column;gap:14px}
+.mt-band>input:checked~.mt-in{display:flex}
+.mt-list{list-style:none;margin:0;padding:0}
+.mt-nums li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding:9px 0}
+.mt-nums li+li,.mt-sem li+li,.mt-hap li+li{border-top:1.5px solid #f3e5c6}
+.mt-nums b{margin-left:auto;font-family:var(--display);font-size:24px;line-height:1.4;color:#b04a1c;white-space:nowrap}
+.mt-small{font-size:15px;line-height:1.7;color:#63523a}
+.mt-year{display:flex;flex-direction:column;gap:16px}
+.mt-year li,.mt-sem li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start}
+.mt-m{padding:3px 0;border-radius:10px;background:#ffe3a0;color:#5c3a00;font-weight:700;text-align:center;font-size:17px}
+.mt-year b{display:block;line-height:1.5}
+.mt-year div>b:not(:first-child){padding-top:8px}
+.mt-sem li{padding:7px 0;font-size:17px;line-height:1.6}
+.mt-sem span{font-weight:700;color:#7a4a00}
+.mt-hap li{padding:10px 0}
+.mt-hap b{display:block;line-height:1.5;color:#b04a1c}
+.mt-re{display:block;margin-top:6px;padding:6px 12px;border-radius:12px;background:#fff6e3;font-size:17px;line-height:1.6}
+.mt-nw{white-space:nowrap}
+.mt-q{padding-bottom:14px;border-bottom:1.5px solid #f3e5c6}
+.mt-q:last-child{border:0;padding-bottom:2px}
+.mt-q>p{font-weight:700;line-height:1.6}
+.mt-q>label{display:block;margin-top:10px;padding:10px;border-radius:12px;border:2px dashed #d99a2b;background:#fffaf0;color:#7a4a00;font-weight:700;text-align:center;cursor:pointer}
+.mt-a{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#e6f0fa;color:#1b3558}
+.mt-a b{display:block;font-family:var(--display);font-size:22px;line-height:1.5}
+.mt-q>input:checked+label{display:none}
+.mt-q>input:checked~.mt-a{display:block;animation:mt-pop .35s ease-out}
+@keyframes mt-pop{from{transform:scale(.92);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mt-q>input:checked~.mt-a{animation:none}}
+.mt-end{padding:16px;border-radius:16px;background:#ffeccc;color:#4a3000}
+.mt-tk{border-radius:16px;background:#24406b;color:#fff;overflow:hidden}
+.mt-tk>b{display:block;padding:14px 16px 10px;font-family:var(--display);font-size:21px;color:#ffe3a0;border-bottom:2px dashed #8fa6c8}
+.mt-tk dl{margin:0;padding:12px 16px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;line-height:1.6}
+.mt-tk dt{color:#c6d5ea;font-size:16px}
+.mt-tk dd{margin:0;font-weight:700}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -817,6 +870,81 @@ li.nc-sky{border:2px solid #8cc4ef}li.nc-sky .nc-ic{background:#e2f2ff}
         <div class="om-card" id="om-card" aria-live="polite" hidden></div>
       </div>
       <!-- ===== ここまで ===== -->
+  </section>
+  <section id="matome" aria-label="2026年のまとめ">
+<details id="q-matome2026" data-y="まとめ ねんまつ いちねん ことし ふりかえり おもいで" data-k="2026年 まとめ 年末 1年 今年 振り返り 思い出">
+<summary>🎍 2026年、みんなのまとめ</summary>
+<div class="mt-ans">
+<div class="mt-top"><b>2026年、みんな<br>ありがとう！</b><p>たくさん書いた日も、お休みした日も、そっと読んでいた日も、ぜんぶ大切な1年です。</p></div>
+<p class="mt-hint">みんなの1年を、のぞいてみませんか？<br>気になる帯を、押してみてください👇</p>
+<div class="mt-band "><input type="checkbox" id="mt-b5"><label for="mt-b5"><span aria-hidden="true">💐</span>みんなで積み重ねた1年</label><div class="mt-in">
+<ul class="mt-list mt-nums">
+<li>みんなが届けてくれた言葉<b>8万9千件以上</b></li>
+<li>そのうち、日報の部屋<b>4万3千件以上</b></li>
+<li>90audioの部屋<b>3万3千件以上</b></li>
+<li>Discordの仲間<b>約450名</b></li>
+<li>毎月のセミナー<b>12回</b></li>
+<li>きまぐれラジオの放送<b>71日</b></li>
+<li>新しくできた部屋<b>10部屋</b></li>
+</ul>
+<p>いちばん最初の投稿は、元日の0時ちょうど。いちばん最後は、大みそかの夜11時59分でした。</p>
+<p class="mt-small">1月1日から12月31日までの数です。返信や、90ちゃんのコメントも入っています。ラジオは、放送のお知らせが出た日を数えました。新しい部屋の数に、オフ会の部屋は入れていません。仲間の数は、2027年1月1日にDiscordで見た人数で、ちなコーチやサポーターも入っています。</p>
+</div></div>
+<div class="mt-band "><input type="checkbox" id="mt-b6"><label for="mt-b6"><span aria-hidden="true">📅</span>うれしかった12か月</label><div class="mt-in">
+<ul class="mt-list mt-year">
+<li><span class="mt-m">1月</span><div><b>日報に「181日目〜」の部屋ができました</b>半年をこえて、続けてきた人がいるからこそ✨</div></li>
+<li><span class="mt-m">2月</span><div><b>「じわじわ成長中」の部屋ができました</b>小さな変化も、みんなでよろこべる場所です🌱<b>はじめての「日曜の朝」セミナー☀</b>みんなの投票で決まりました。</div></li>
+<li><span class="mt-m">3月</span><div><b>仲間が250名をこえました🎉</b>ますます、にぎやかに。</div></li>
+<li><span class="mt-m">4月</span><div><b>週報で「みんなの成長」の紹介がスタート</b>毎週、だれかの「できた！」が届きます。</div></li>
+<li><span class="mt-m">5月</span><div><b>一期生がそろいました🤝</b>一期生の募集が、ここで終わりました。</div></li>
+<li><span class="mt-m">6月</span><div><b>90プログラムのロゴが誕生！</b>どんなマークだったかは、クイズで🎯<b>ezakiがサポーターとして加わりました🌈</b>私もみなさんと同じ、初心者の学習者です。これからも、いっしょに学ばせてください😊</div></li>
+<li><span class="mt-m">7月</span><div><b>ついに「366日目〜」の日報の部屋が！</b>1年をこえた人の部屋です。500日をこえた人もいます👏<b>はじめての「実績者対談」</b>タッセー講師に、1000時間までの道のりを聞きました。<b>「成果報告」の部屋ができました</b>英検の「やったー！」が、12月までに9つ。3級が4つ、準2級が4つ、準2級プラスが1つです🌸</div></li>
+<li><span class="mt-m">8月</span><div><b>「ちなの楽屋トーク」と「きまぐれラジオ」がスタート📻</b>お昼の楽しみが、ひとつ増えました。</div></li>
+<li><span class="mt-m">9月</span><div><b>「手を振り合おう」の部屋ができました</b>新しい仲間を、みんなで手を振って迎えています👋</div></li>
+<li><span class="mt-m">10月</span><div><b>「こまったときガイド」が誕生📖</b>みんなの約1,300件の質問から生まれました。いま読んでいる、この「みんなの便利帳」の最初の名前です。</div></li>
+<li><span class="mt-m">11月</span><div><b>「With you コース」が本格スタート！</b>ちなコーチが、もっと近くで伴走するコースです。<b>90ちゃんも仲間入り🤖</b>みんなの投稿に、コメントを届けています。</div></li>
+<li><span class="mt-m">12月</span><div><b>大阪と東京でオフ会</b>11日は大阪、18日は東京。画面ごしの仲間と、やっと会えました。大阪では英語の自己紹介、東京ではビンゴも。仲間の手作りキーホルダーも配られました。来られなかったみなさんとも、いつか会えますように。<b>「もくもく学習部屋」もできました📚</b><b>仲間が約450名になりました🎉</b></div></li>
+</ul>
+</div></div>
+<div class="mt-band "><input type="checkbox" id="mt-b7"><label for="mt-b7"><span aria-hidden="true">🎯</span>お正月クイズ、全4問</label><div class="mt-in">
+<div class="mt-q"><p>第1問　6月に生まれた、90プログラムのロゴ。何のマークでしょう？<br>① 飛行機　② 地球儀　③ えんぴつ</p><input type="checkbox" id="mt-b1"><label for="mt-b1">答えを見る</label><div class="mt-a"><b>② 地球儀！</b>英語で、世界とつながる90プログラムにぴったりですね🌏</div></div>
+<div class="mt-q"><p>第2問　「楽しい」と「眠い」。投稿にたくさん出てきたのは、どっち？</p><input type="checkbox" id="mt-b2"><label for="mt-b2">答えを見る</label><div class="mt-a"><b>「楽しい」！</b>「楽しい」は約1,500件、「眠い」は135件。約11倍です。眠い日に書いてくれたみなさんも、えらい😪</div></div>
+<div class="mt-q"><p>第3問　「コツコツ」は、1年で何件の投稿に出てきたでしょう？</p><input type="checkbox" id="mt-b3"><label for="mt-b3">答えを見る</label><div class="mt-a"><b>約8,500件！</b>1日に23件くらい。毎日、だれかがコツコツ。さすがです👏</div></div>
+<div class="mt-q"><p>第4問　「ありがとう」は、何件の投稿に出てきたでしょう？</p><input type="checkbox" id="mt-b4"><label for="mt-b4">答えを見る</label><div class="mt-a"><b>6,000件以上！</b>「ありがとう」がいっぱいの、あたたかい場所ですね🥰</div></div>
+
+</div></div>
+<div class="mt-band "><input type="checkbox" id="mt-b8"><label for="mt-b8"><span aria-hidden="true">😂</span>笑ってしまうハプニング</label><div class="mt-in">
+<p>ちなコーチは、うまくいかない日も、ぜんぶ見せてくれました。</p>
+<ul class="mt-list mt-hap">
+<li><b>90audio、まさかのお休み<span class="mt-nw">（1月）</span></b>朝の配信が止まってしまい、急きょ「90audioお休みの日」に。</li>
+<li><b>録れていなかった！<span class="mt-nw">（9月2日）</span></b>きまぐれラジオ3日目。聞けた人は、とてもラッキーでした🍀</li>
+<li><b>録音ボタン、押し忘れ<span class="mt-nw">（9月14日）</span></b>音の確認まで、ばっちりだったのに。<span class="mt-re">ちなコーチ「そんな日もありますかね〜」😌</span></li>
+<li><b>「12時半から」のはずが<span class="mt-nw">（9月18日）</span></b>お知らせの時間をまちがえて、もう放送中でした😁</li>
+<li><b>放送中に電話が鳴る<span class="mt-nw">（11月6日）</span></b>かけてきたのは、飛行機に乗っているはずのタッセー講師でした📞<span class="mt-re">みんな「出てあげて〜」</span></li>
+</ul>
+<p>そのあとも、ラジオは続きました📻🫶</p>
+</div></div>
+<div class="mt-band "><input type="checkbox" id="mt-b9"><label for="mt-b9"><span aria-hidden="true">🎓</span>セミナー、ぜんぶで12回</label><div class="mt-in">
+<ul class="mt-list mt-sem">
+<li><span>1月</span>疑問詞</li>
+<li><span>2月</span>関係代名詞・関係副詞</li>
+<li><span>3月</span>現在完了</li>
+<li><span>4月</span>STEP2 英語を読む</li>
+<li><span>5月</span>良質なアウトプットとは</li>
+<li><span>6月</span>瞬間英作文の取り組み方</li>
+<li><span>7月</span>英単語との向き合い方</li>
+<li><span>8月</span>a と the・数えられる名詞</li>
+<li><span>9月</span>STEP2 英語を読む 実践編</li>
+<li><span>10月</span>would・might・could など</li>
+<li><span>11月</span>英検・TOEICとのつき合い方</li>
+<li><span>12月</span>接続詞でつなげて話そう</li>
+</ul>
+<p>見のがした回は、<a href="https://discord.com/channels/1214839485364305960/1249989567998590977" target="_top">「セミナー／イベント」の部屋</a>から探せます。</p>
+</div></div>
+<div class="mt-end"><b>あなたがここにいてくれて、うれしいです💛</b><br>2026年、うれしかったことは何ですか？ 2027年は、どんな年にしたいですか？ 小さなことでも、ひとつ思いうかべてみてくださいね。<br>あせらず、自分のペースで。2027年も、いっしょに楽しみましょう🌸</div>
+<div class="mt-tk"><b>🎫 2027年行きのきっぷ</b><dl><dt>出発</dt><dd>1月16日（土）夜8時<br>2027年最初のセミナー</dd><dt>持ちもの</dt><dd>コツコツと、少しの遊びごころ</dd><dt>座席</dt><dd>全員分あります🌈</dd></dl></div>
+</div>
+</details>
   </section>
   <div class="dial" role="group" aria-labelledby="dial-h">
         <p class="dial-head" id="size-h">🔠 文字の大きさ</p>
@@ -5260,7 +5388,7 @@ document.getElementById('pick').addEventListener('click',function(){
     ['🕊️','自分と人生を大切に',['q-itsuka'],'jibun'],
     ['📱','iPhone の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t14','q-t49','q-studyplus','q-shunkan','q-shunkan-ver','q-t36','q-listening','q-ultlisten'],null,'ios'],
     ['🤖','Android の人',['q-tacho-script','q-eigomimi-audio','q-whoreact','q-radiohow','q-t10','q-t17','q-t4','q-t15','q-t49','q-studyplus','q-t36','q-listening','q-ultlisten'],null,'android'],
-    ['🌟','もっと楽しむコツ',['q-moku','q-others','q-t7','q-kufu-keep','q-90chan','q-malaysia','q-media','q-offkai']],
+    ['🌟','もっと楽しむコツ',['q-matome2026','q-moku','q-others','q-t7','q-kufu-keep','q-90chan','q-malaysia','q-media','q-offkai']],
     ['🔰','はじめたばかり',['q-t18','q-tools','q-t8','q-t12','q-t13','q-typelist','q-t29','q-master','q-drill','q-studyplus','q-all','q-words','q-t28']],
     ['📅','90日を過ぎたら',['q-day90','q-t47','q-t48','q-audioagain','q-t34','q-reading','q-t36','q-readhow','q-tadoku','q-listening','q-ultlisten','q-tango','q-exam','q-eiken','q-eiken-study','q-eiken-day','q-toeic','q-othertext','q-hanon']],
     ['⏱️','もくもく学習部屋',['q-moku','q-moku-voice','q-moku-chat','q-moku-app','q-moku-dm','q-moku-nippo','q-moku-total']],
@@ -6172,6 +6300,7 @@ var DIAL=null;
 
   // ---- 4. recently added / changed ----
   var NEWS=[
+    ['1/1','q-matome2026','新しく「🎍 2026年、みんなのまとめ」を入れました。みんなの1年を、数と出来事で振り返れます'],
     ['1/1','theme-btns','「こまったときガイド」の名前が「みんなの便利帳」に変わりました。中身も場所も、いままでどおりです。テーマに「🌟 もっと楽しむコツ」もできました'],
     ['1/1','season-top','ページの上が「🎍 あけましておめでとう」になりました。おみくじを引いてみてね。いろんな大吉があります'],
     ['12/31','q-moku-nippo','「もくもく学習部屋の学習時間を、日報に貼りたい」を直しました。90ちゃんのDMから、時間だけをコピーできるようになりました'],
